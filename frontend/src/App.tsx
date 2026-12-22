@@ -16,7 +16,7 @@ import { CheckpointsView } from "./views/CheckpointsView";
 import { InventoryView } from "./views/InventoryView";
 import { OverviewView } from "./views/OverviewView";
 import { QualityView } from "./views/QualityView";
-import { ScenariosView } from "./views/ScenariosView";
+import { ScenariosView, type FocusFilter } from "./views/ScenariosView";
 import { SensorsView } from "./views/SensorsView";
 import "./App.css";
 
@@ -45,6 +45,8 @@ function App() {
   const [errors, setErrors] = useState<EndpointError[]>([]);
   const [demoActive, setDemoActive] = useState(false);
   const [demoStepIndex, setDemoStepIndex] = useState(0);
+  const [focusFilter, setFocusFilter] = useState<FocusFilter | null>(null);
+  const [focusNonce, setFocusNonce] = useState(0);
   const [isOffline, setIsOffline] = useState<boolean>(
     () => typeof navigator !== "undefined" && !navigator.onLine,
   );
@@ -103,8 +105,12 @@ function App() {
   }, []);
 
   const handleSelectSection = useCallback(
-    (section: SectionId) => {
+    (section: SectionId, filter?: FocusFilter) => {
       setActiveSection(section);
+      setFocusFilter(filter ?? null);
+      if (filter) {
+        setFocusNonce((n) => n + 1);
+      }
       const targetHash = `#${section}`;
       if (window.location.hash !== targetHash) {
         window.location.hash = section;
@@ -269,12 +275,26 @@ function App() {
                 demoActive={demoActive}
               />
             )}
-            {activeSection === "sensors" && <SensorsView data={data} />}
+            {activeSection === "sensors" && (
+              <SensorsView
+                key={`sensors-${focusNonce}`}
+                data={data}
+                initialScenario={focusFilter?.scenarioId ?? ""}
+                initialCutoff={focusFilter?.cutoffStep ?? null}
+              />
+            )}
             {activeSection === "quality" && <QualityView />}
             {activeSection === "scenarios" && (
               <ScenariosView data={data} onNavigate={handleSelectSection} />
             )}
-            {activeSection === "checkpoints" && <CheckpointsView data={data} />}
+            {activeSection === "checkpoints" && (
+              <CheckpointsView
+                key={`checkpoints-${focusNonce}`}
+                data={data}
+                initialScenario={focusFilter?.scenarioId ?? "ALL"}
+                initialCutoff={focusFilter?.cutoffStep ?? null}
+              />
+            )}
             {activeSection === "inventory" && <InventoryView data={data} />}
           </ErrorBoundary>
         </div>

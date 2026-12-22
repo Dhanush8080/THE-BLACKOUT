@@ -12,6 +12,7 @@ interface PlotlyChartProps {
   config?: Partial<Config>;
   height?: number;
   ariaLabel: string;
+  caption?: string;
   emptyTitle?: string;
   emptyDescription?: string;
 }
@@ -22,6 +23,7 @@ export function PlotlyChart({
   config,
   height = 280,
   ariaLabel,
+  caption,
   emptyTitle = "No chart data available",
   emptyDescription = "Adjust active filters to display records.",
 }: PlotlyChartProps) {
@@ -82,8 +84,9 @@ export function PlotlyChart({
       automargin: true,
       gridcolor: EDITORIAL_COLORS.ivoryRule,
       linecolor: EDITORIAL_COLORS.ivoryRule,
+      title: { standoff: 8, ...(layout?.xaxis?.title ?? {}) },
       tickfont: {
-        family: "IBM Plex Mono, ui-monospace, monospace",
+        family: "Cascadia Mono, Consolas, ui-monospace, monospace",
         size: 10.5,
         color: EDITORIAL_COLORS.inkMuted,
       },
@@ -94,8 +97,9 @@ export function PlotlyChart({
       automargin: true,
       gridcolor: EDITORIAL_COLORS.ivoryRule,
       linecolor: "rgba(0,0,0,0)",
+      title: { standoff: 8, ...(layout?.yaxis?.title ?? {}) },
       tickfont: {
-        family: "IBM Plex Mono, ui-monospace, monospace",
+        family: "Cascadia Mono, Consolas, ui-monospace, monospace",
         size: 10.5,
         color: EDITORIAL_COLORS.inkMuted,
       },
@@ -120,19 +124,17 @@ export function PlotlyChart({
   };
 
   return (
-    <div
-      className="plotly-container"
-      style={{ minHeight: height }}
-      role="region"
-      aria-label={ariaLabel}
-    >
-      <Plot
-        data={data}
-        layout={mergedLayout}
-        config={mergedConfig}
-        useResizeHandler
-        style={{ width: "100%", height: `${height}px` }}
-      />
-    </div>
+    <figure className="plotly-figure" aria-label={ariaLabel}>
+      <div className="plotly-container" style={{ minHeight: height }}>
+        <Plot
+          data={data}
+          layout={mergedLayout}
+          config={mergedConfig}
+          useResizeHandler
+          style={{ width: "100%", height: `${height}px` }}
+        />
+      </div>
+      {caption && <figcaption className="chart-caption">{caption}</figcaption>}
+    </figure>
   );
 }

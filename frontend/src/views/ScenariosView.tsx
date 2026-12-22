@@ -7,9 +7,14 @@ import type { DashboardData, SectionId } from "../types/api";
 import { EDITORIAL_COLORS } from "../utils/chartTheme";
 import { formatNumber, humanizeKey, sumRecordValues } from "../utils/format";
 
+export interface FocusFilter {
+  scenarioId?: string;
+  cutoffStep?: number | null;
+}
+
 interface ScenariosViewProps {
   data: DashboardData;
-  onNavigate?: (section: SectionId) => void;
+  onNavigate?: (section: SectionId, filter?: FocusFilter) => void;
 }
 
 export function ScenariosView({ data, onNavigate }: ScenariosViewProps) {
@@ -271,16 +276,20 @@ export function ScenariosView({ data, onNavigate }: ScenariosViewProps) {
                 <button
                   type="button"
                   className="btn-ghost-sm"
-                  onClick={() => onNavigate("sensors")}
+                  onClick={() =>
+                    onNavigate("sensors", { scenarioId: activeScenarioId })
+                  }
                 >
-                  Open Sensor Intelligence <ArrowRight size={13} />
+                  Open in Sensor Intelligence <ArrowRight size={13} />
                 </button>
                 <button
                   type="button"
                   className="btn-ghost-sm"
-                  onClick={() => onNavigate("checkpoints")}
+                  onClick={() =>
+                    onNavigate("checkpoints", { scenarioId: activeScenarioId })
+                  }
                 >
-                  Open Checkpoint Timeline <ArrowRight size={13} />
+                  Open in Checkpoint Timeline <ArrowRight size={13} />
                 </button>
               </div>
             )}
@@ -290,8 +299,11 @@ export function ScenariosView({ data, onNavigate }: ScenariosViewProps) {
             {activeScenarioInfo.split === "calibration" ? (
               <>
                 <strong>Calibration scenario:</strong> Paired with{" "}
-                <span className="mono">calibration_truth.csv</span> (20,480 rows across 5
-                cutoffs) for verifying data alignment and label distributions below.
+                <span className="mono">calibration_truth.csv</span>
+                {calibration
+                  ? ` (${formatNumber(calibration.rows)} rows across ${calibration.checkpoint_steps.length} cutoffs)`
+                  : ""}{" "}
+                for verifying data alignment and label distributions below.
               </>
             ) : (
               <>
@@ -316,6 +328,7 @@ export function ScenariosView({ data, onNavigate }: ScenariosViewProps) {
                 ariaLabel="Grouped bar chart comparing cleaned usable thermal packets across checkpoints for CAL01, BLIND01, and BLIND02"
                 data={scenarioComparisonChart}
                 height={250}
+                caption="Deduplicated thermal packet volume available at each checkpoint step. Highlighted bars correspond to the selected scenario card above."
                 layout={{
                   barmode: "group",
                   yaxis: { title: { text: "Cleaned packets" } },
@@ -345,6 +358,7 @@ export function ScenariosView({ data, onNavigate }: ScenariosViewProps) {
                     <th>Weather Cleaned</th>
                     <th>Future Leakage</th>
                     <th>Integrity</th>
+                    {onNavigate && <th>Explore</th>}
                   </tr>
                 </thead>
                 <tbody>
@@ -380,6 +394,22 @@ export function ScenariosView({ data, onNavigate }: ScenariosViewProps) {
                           </span>
                         )}
                       </td>
+                      {onNavigate && (
+                        <td>
+                          <button
+                            type="button"
+                            className="row-inspect-btn"
+                            onClick={() =>
+                              onNavigate("checkpoints", {
+                                scenarioId: activeScenarioId,
+                                cutoffStep: row.cp.cutoff_step,
+                              })
+                            }
+                          >
+                            Inspect <ArrowRight size={11} />
+                          </button>
+                        </td>
+                      )}
                     </tr>
                   ))}
                 </tbody>

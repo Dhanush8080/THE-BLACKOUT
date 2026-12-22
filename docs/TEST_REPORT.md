@@ -106,7 +106,25 @@ npm run build
 
 ---
 
-## 5. Known Non-Blocking Notes
+## 5. Stage 6 Final Demo Preparation Verification
+
+Re-ran after adding always-visible chart captions, Scenario Explorer deep-link cross-filtering, live calibration metadata bindings, and explicit `CAL01` / `BLIND01` / `BLIND02` labels on Overview:
+
+- **Backend `unittest` (`discover -s tests -v`):** **`22 / 22` passed, `0` failed** in **`5.825s`** (raw CSV SHA-256 checksums unchanged).
+- **Frontend `oxlint`:** **`0` warnings, `0` errors** (`22` files, `116` rules, `167ms`).
+- **Frontend `tsc -b && vite build`:** **PASS** (`2,255` modules, `3.10s`; `dist/assets/index-I6elTDrA.css` `6.63 kB` gzip, `dist/assets/index--VpK8s72.js` `482.36 kB` gzip).
+- **Live Browser Checks (`http://127.0.0.1:5173`):**
+  - `#overview` Project Brief & Scenario Registry explicitly label `CAL01` (calibration — truth available) vs. `BLIND01` / `BLIND02` (blind — truth withheld) — **PASS**.
+  - **9 / 9 Plotly chart captions** visible with Demo Mode closed (`3` on `#sensors`, `2` on `#quality`, `1` on `#scenarios`, `3` on `#checkpoints`) — **PASS**.
+  - Cross-section deep-linking: `BLIND01` → Step `30` **`Inspect`** → `#checkpoints` pre-filtered (`BLIND01`, `available_step ≤ 30`, `CLEANED ≤ S30`, `max avail: 30`); `BLIND01` → **`Open in Sensor Intelligence`** → `#sensors` pre-filtered (`BLIND01`) — **PASS**.
+  - Guided Demo Mode stepped `1 / 6` → `6 / 6` and exited cleanly via **`Finish tour`** — **PASS**.
+  - Offline safety: **`0` external network requests** (strictly `127.0.0.1:5173` and `127.0.0.1:8000`) — **PASS**.
+  - Console errors: **`0`** — **PASS**.
+  - Responsive overflow on `#overview` and `#scenarios` at `1440×900` and `390×844`: **`0` page-level horizontal overflow** — **PASS**.
+
+---
+
+## 6. Known Non-Blocking Notes
 
 - In **dev mode** (`npm run dev`), React StrictMode double-mounts components, causing an initial aborted fetch batch (`net::ERR_ABORTED`) before the active `HTTP 200` fetches complete. This does not occur in production builds (`npm run preview`).
 - Python's `unittest` logs two benign `ResourceWarning` lines from `urllib.error.HTTPError` cleanup on intentional `400` / `404` negative tests.

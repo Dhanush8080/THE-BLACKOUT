@@ -33,7 +33,8 @@ Use the built-in **Demo Mode** button in the top-right corner (or **Start guided
 - **Live interaction:**
   1. Click **`CAL01`** (`calibration` — paired with `calibration_truth.csv`, `20,480` rows), then click **`BLIND01`** and **`BLIND02`** (`blind` — ground truth intentionally withheld).
   2. Highlight the Plotly bar chart dimming unselected scenarios and the table showing pre-clean vs. cleaned thermal packets, duplicates removed, `0` future leakage, and `PASS` status for all 5 cutoffs.
-  3. Note that `resources.csv` (`U1`–`U6`) is displayed strictly as static synthetic input metadata.
+  3. Click **`Inspect →`** on any checkpoint row (or **`Open in Sensor Intelligence`**) to jump straight to pre-filtered views for that scenario and cutoff.
+  4. Note that `resources.csv` (`U1`–`U6`) is displayed strictly as static synthetic input metadata.
 
 ### 5. Checkpoint Timeline (`#checkpoints` — 60 sec)
 - **Say:** *"Every checkpoint enforces `available_step <= cutoff_step` so delayed packets cannot leak future information into earlier evaluations."*

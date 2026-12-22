@@ -10,14 +10,22 @@ import { formatNumber, formatPercent, sumRecordValues } from "../utils/format";
 
 interface SensorsViewProps {
   data: DashboardData;
+  initialScenario?: string;
+  initialCutoff?: number | null;
 }
 
-export function SensorsView({ data }: SensorsViewProps) {
+export function SensorsView({
+  data,
+  initialScenario = "",
+  initialCutoff = null,
+}: SensorsViewProps) {
   const { sensors, scenarios, checkpoints, status, quality } = data;
 
-  const [scenarioFilter, setScenarioFilter] = useState<string>("");
+  const [scenarioFilter, setScenarioFilter] = useState<string>(initialScenario);
   const [sourceFilter, setSourceFilter] = useState<string>("");
-  const [cutoffFilter, setCutoffFilter] = useState<string>("");
+  const [cutoffFilter, setCutoffFilter] = useState<string>(
+    initialCutoff !== null ? String(initialCutoff) : "",
+  );
 
   const [analytics, setAnalytics] = useState<SensorAnalyticsResponse | null>(null);
   const [analyticsLoading, setAnalyticsLoading] = useState(true);
@@ -365,6 +373,7 @@ export function SensorsView({ data }: SensorsViewProps) {
                 ariaLabel="Stacked bar chart of packet counts, missing values, and -999 sentinels by sensor source"
                 data={packetComparisonData}
                 height={275}
+                caption="Compares non-null/non-sentinel packets (forest green) against null records (amber) and -999 sentinel values (terracotta) for each thermal source."
                 layout={{
                   barmode: "stack",
                   yaxis: { title: { text: "Packets" } },
@@ -415,13 +424,14 @@ export function SensorsView({ data }: SensorsViewProps) {
                       showarrow: false,
                       font: {
                         size: 10,
-                        family: "IBM Plex Mono, monospace",
+                        family: "Cascadia Mono, Consolas, monospace",
                         color: EDITORIAL_COLORS.terracotta,
                       },
                     },
                   ],
                   margin: { t: 36, r: 16, b: 44, l: 58 },
                 }}
+                caption="Distinct spatial cells covered by each sensor versus the 4,096-cell grid limit. Fixed GROUND_A anchors remain sparse while SAT_A sweeps broadly."
               />
             </article>
           </section>
@@ -438,6 +448,7 @@ export function SensorsView({ data }: SensorsViewProps) {
               ariaLabel="Grouped bar chart of quality hint distributions across sensor sources"
               data={qualityHintChartData}
               height={265}
+              caption="Distribution of source-reported quality_hint scores binned from 0.00 to 1.00. Higher concentration in the 0.80–1.00 bins indicates stronger observation confidence metadata."
               layout={{
                 barmode: "group",
                 yaxis: { title: { text: "Packets" } },

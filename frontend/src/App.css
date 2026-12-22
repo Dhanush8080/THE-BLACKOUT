@@ -1770,11 +1770,47 @@ td {
   border: 1px solid var(--forest-border);
 }
 
+.plotly-figure {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
 .plotly-container {
   width: 100%;
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
+}
+
+.chart-caption {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  padding-top: 8px;
+  border-top: 1px solid var(--ivory-rule);
+}
+
+.row-inspect-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--forest-border);
+  background: var(--forest-soft);
+  color: var(--forest-800);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.row-inspect-btn:hover {
+  background: var(--forest-900);
+  border-color: var(--forest-900);
+  color: #faf8f3;
 }
 
 .subpanel {

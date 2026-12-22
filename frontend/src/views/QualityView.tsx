@@ -236,6 +236,7 @@ export function QualityView() {
             ariaLabel="Grouped bar chart comparing raw and cleaned exact duplicate row counts"
             data={duplicateChartData}
             height={270}
+            caption="Exact duplicate rows removed by cleaning pipelines across core reference tables and the 30 processed checkpoint slices. Raw streams remain unmodified."
             layout={{
               barmode: "group",
               yaxis: { title: { text: "Duplicate rows" }, automargin: true },
@@ -257,6 +258,7 @@ export function QualityView() {
             ariaLabel="Grouped bar chart comparing raw and cleaned missing value counts"
             data={missingChartData}
             height={270}
+            caption="Missing (null) cells before and after duplicate removal. Values are intentionally preserved rather than imputed so benchmark missingness stays auditable."
             layout={{
               barmode: "group",
               yaxis: { title: { text: "Missing cells" }, automargin: true },

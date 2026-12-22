@@ -121,10 +121,12 @@ export function OverviewView({
           <article className="brief-card">
             <span className="brief-label">Approach</span>
             <p>
-              Preserve <span className="mono">data/raw/</span> unchanged, separate raw vs.
-              cleaned statistics explicitly, enforce{" "}
-              <span className="mono">available_step &lt;= cutoff_step</span> on checkpoint
-              views, and back every number with automated CSV cross-checks.
+              Preserve <span className="mono">data/raw/</span> unchanged, separate{" "}
+              <span className="mono">CAL01</span> (calibration) from{" "}
+              <span className="mono">BLIND01</span>/<span className="mono">BLIND02</span>{" "}
+              (blind splits), enforce{" "}
+              <span className="mono">available_step &lt;= cutoff_step</span>, and back
+              every count with automated CSV cross-checks.
             </p>
           </article>
           <article className="brief-card">
@@ -382,7 +384,10 @@ export function OverviewView({
                   <div className="clean-row-main">
                     <strong className="mono">{id}</strong>
                     <span>
-                      Steps {scenario.initial_step}–{scenario.last_truth_step} · Seed cell{" "}
+                      {scenario.split === "calibration"
+                        ? "Calibration (truth labels available)"
+                        : "Blind evaluation (truth withheld)"}{" "}
+                      · Steps {scenario.initial_step}–{scenario.last_truth_step} · Seed{" "}
                       <span className="mono">{scenario.initial_ignition_cell}</span>
                     </span>
                   </div>

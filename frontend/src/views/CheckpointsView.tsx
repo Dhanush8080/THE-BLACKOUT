@@ -18,18 +18,28 @@ import { formatNumber } from "../utils/format";
 
 interface CheckpointsViewProps {
   data: DashboardData;
+  initialScenario?: string;
+  initialCutoff?: number | null;
 }
 
-export function CheckpointsView({ data }: CheckpointsViewProps) {
+export function CheckpointsView({
+  data,
+  initialScenario = "ALL",
+  initialCutoff = null,
+}: CheckpointsViewProps) {
   const { checkpoints, scenarios, sensors, status, quality } = data;
 
-  const [selectedScenario, setSelectedScenario] = useState<string>("ALL");
+  const [selectedScenario, setSelectedScenario] = useState<string>(
+    initialScenario || "ALL",
+  );
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   // Stage 4 Packet Availability filters
   const [avDataset, setAvDataset] = useState<"thermal" | "weather">("thermal");
   const [avSource, setAvSource] = useState<string>("");
-  const [avCutoff, setAvCutoff] = useState<string>("");
+  const [avCutoff, setAvCutoff] = useState<string>(
+    initialCutoff !== null ? String(initialCutoff) : "",
+  );
   const [availability, setAvailability] =
     useState<AvailabilityAnalyticsResponse | null>(null);
   const [avLoading, setAvLoading] = useState(true);
@@ -553,6 +563,7 @@ export function CheckpointsView({ data }: CheckpointsViewProps) {
                   ariaLabel="Line chart comparing packet counts by event_step and available_step"
                   data={stepSeriesData}
                   height={255}
+                  caption="Green shows when observations occurred (event_step); terracotta shows when they arrived (available_step). Packets right of the dashed cutoff are strictly excluded."
                   layout={{
                     xaxis: { title: { text: "Simulation step" } },
                     yaxis: { title: { text: "Packets" } },
@@ -586,7 +597,7 @@ export function CheckpointsView({ data }: CheckpointsViewProps) {
                               showarrow: false,
                               font: {
                                 size: 10,
-                                family: "IBM Plex Mono, monospace",
+                                family: "Cascadia Mono, Consolas, monospace",
                                 color: EDITORIAL_COLORS.terracotta,
                               },
                             },
@@ -608,6 +619,7 @@ export function CheckpointsView({ data }: CheckpointsViewProps) {
                   ariaLabel="Bar chart of packet arrival delay histogram"
                   data={delayHistogramData}
                   height={255}
+                  caption="Integer transmission latency measured in 10-minute simulation steps between observation and packet arrival."
                   layout={{
                     showlegend: false,
                     xaxis: { title: { text: "Delay (steps)" } },
@@ -631,6 +643,7 @@ export function CheckpointsView({ data }: CheckpointsViewProps) {
                 ariaLabel="Grouped bar chart comparing pre-clean usable packets, cleaned usable packets, and delayed excluded packets at each checkpoint"
                 data={checkpointComparisonData}
                 height={255}
+                caption="Contrasts pre-cleaning engine counts (neutral), deduplicated checkpoint CSV counts (forest green), and packets excluded for arriving after each cutoff (terracotta)."
                 layout={{
                   barmode: "group",
                   yaxis: { title: { text: "Packets" } },
