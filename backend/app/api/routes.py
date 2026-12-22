@@ -1,19 +1,24 @@
+
 from collections.abc import Callable
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
-from app.services import analytics_service, dataset_service, engine_service, evaluation_service
+from app.services import analytics_service, dataset_service, evaluation_service
 
 router = APIRouter(prefix="/api", tags=["Dataset"])
 
 
 class EvaluationRequest(BaseModel):
-    filename: str = Field(..., min_length=1, description="CSV filename inside data/predictions/")
-    scenario_id: str | None = Field(default=None)
-    cutoff_step: int | None = Field(default=None)
-    target: str | None = Field(default=None)
+    filename: str = Field(
+        ...,
+        min_length=1,
+        description="CSV filename inside data/predictions/",
+    )
+    scenario_id: str | None = None
+    cutoff_step: int | None = None
+    target: str | None = None
     threshold: float = Field(default=0.5, ge=0.0, le=1.0)
 
 
@@ -95,54 +100,6 @@ def analytics_availability(
     )
 
 
-@router.get("/engine/forecast")
-def engine_forecast(
-    scenario: str = Query(...),
-    cutoff: int = Query(...),
-    layer: str = Query(default="affected"),
-):
-    return _call_service(
-        lambda: engine_service.get_forecast(
-            scenario=scenario,
-            cutoff=cutoff,
-            layer=layer,
-        )
-    )
-
-
-@router.get("/engine/trust")
-def engine_trust(
-    scenario: str = Query(...),
-    cutoff: int = Query(...),
-):
-    return _call_service(
-        lambda: engine_service.get_sensor_trust(
-            scenario=scenario,
-            cutoff=cutoff,
-        )
-    )
-
-
-@router.get("/engine/containment")
-def engine_containment(
-    scenario: str = Query(...),
-    strategy: str = Query(default="optimised"),
-    units: int = Query(default=6),
-):
-    return _call_service(
-        lambda: engine_service.get_containment_run(
-            scenario=scenario,
-            strategy=strategy,
-            units=units,
-        )
-    )
-
-
-@router.get("/engine/validation")
-def engine_validation():
-    return _call_service(engine_service.get_engine_validation)
-
-
 @router.get("/evaluation/status")
 def evaluation_status():
     return _call_service(evaluation_service.get_evaluation_status)
@@ -185,4 +142,6 @@ def evaluation_reports():
 
 @router.get("/evaluation/reports/{report_id}")
 def evaluation_report_detail(report_id: str):
-    return _call_service(lambda: evaluation_service.get_evaluation_report(report_id))
+    return _call_service(
+        lambda: evaluation_service.get_evaluation_report(report_id)
+    )
