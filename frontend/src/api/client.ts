@@ -1,0 +1,173 @@
+import type {
+  AvailabilityAnalyticsResponse,
+  CheckpointRecord,
+  DashboardData,
+  DatasetStatus,
+  EndpointError,
+  FileInventoryMap,
+  QualityAnalyticsResponse,
+  QualityReports,
+  ScenariosMap,
+  SensorAnalyticsResponse,
+  SensorSource,
+} from "../types/api";
+
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL?.trim() || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
+
+async function fetchEndpoint<T>(
+  endpoint: string,
+  signal?: AbortSignal,
+): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    signal,
+    headers: { Accept: "application/json" },
+  });
+
+  if (!response.ok) {
+    let detail = `HTTP ${response.status} ${response.statusText}`;
+    try {
+      const payload = (await response.json()) as { detail?: string };
+      if (payload?.detail) {
+        detail = `${response.status}: ${payload.detail}`;
+      }
+    } catch {
+      // Ignore non-JSON error body
+    }
+    const err = new Error(detail) as Error & { status?: number };
+    err.status = response.status;
+    throw err;
+  }
+
+  return (await response.json()) as T;
+}
+
+function toEndpointError(endpoint: string, reason: unknown): EndpointError {
+  if (reason instanceof Error) {
+    const withStatus = reason as Error & { status?: number };
+    return {
+      endpoint,
+      message: reason.message || "Request failed",
+      status: withStatus.status,
+    };
+  }
+  return { endpoint, message: "Unexpected network error" };
+}
+
+export async function loadDashboardData(
+  signal?: AbortSignal,
+): Promise<{ data: DashboardData | null; errors: EndpointError[] }> {
+  const [statusRes, scenariosRes, sensorsRes, checkpointsRes, filesRes, qualityRes] =
+    await Promise.allSettled([
+      fetchEndpoint<DatasetStatus>("/api/status", signal),
+      fetchEndpoint<ScenariosMap>("/api/scenarios", signal),
+      fetchEndpoint<SensorSource[]>("/api/sensors", signal),
+      fetchEndpoint<CheckpointRecord[]>("/api/checkpoints", signal),
+      fetchEndpoint<FileInventoryMap>("/api/files", signal),
+      fetchEndpoint<QualityReports>("/api/quality", signal),
+    ]);
+
+  if (signal?.aborted) {
+    throw new DOMException("Aborted", "AbortError");
+  }
+
+  const coreResults = [
+    ["/api/status", statusRes],
+    ["/api/scenarios", scenariosRes],
+    ["/api/sensors", sensorsRes],
+    ["/api/checkpoints", checkpointsRes],
+    ["/api/files", filesRes],
+  ] as const;
+
+  const coreErrors: EndpointError[] = [];
+  for (const [endpoint, result] of coreResults) {
+    if (result.status === "rejected") {
+      coreErrors.push(toEndpointError(endpoint, result.reason));
+    }
+  }
+
+  if (coreErrors.length > 0) {
+    const allErrors = [...coreErrors];
+    if (qualityRes.status === "rejected") {
+      allErrors.push(toEndpointError("/api/quality", qualityRes.reason));
+    }
+    return { data: null, errors: allErrors };
+  }
+
+  const warnings: EndpointError[] = [];
+  if (qualityRes.status === "rejected") {
+    warnings.push(toEndpointError("/api/quality", qualityRes.reason));
+  }
+
+  return {
+    data: {
+      status: (statusRes as PromiseFulfilledResult<DatasetStatus>).value,
+      scenarios: (scenariosRes as PromiseFulfilledResult<ScenariosMap>).value,
+      sensors: (sensorsRes as PromiseFulfilledResult<SensorSource[]>).value,
+      checkpoints: (checkpointsRes as PromiseFulfilledResult<CheckpointRecord[]>).value,
+      files: (filesRes as PromiseFulfilledResult<FileInventoryMap>).value,
+      quality:
+        qualityRes.status === "fulfilled"
+          ? qualityRes.value
+          : null,
+      warnings,
+      fetchedAt: new Date(),
+    },
+    errors: [],
+  };
+}
+
+function buildQuery(params: Record<string, string | number | null | undefined>): string {
+  const sp = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== null && v !== undefined && v !== "") {
+      sp.set(k, String(v));
+    }
+  }
+  const qs = sp.toString();
+  return qs ? `?${qs}` : "";
+}
+
+export function fetchSensorAnalytics(
+  filters: {
+    scenario_id?: string | null;
+    source_id?: string | null;
+    cutoff_step?: number | null;
+  },
+  signal?: AbortSignal,
+): Promise<SensorAnalyticsResponse> {
+  const qs = buildQuery({
+    scenario_id: filters.scenario_id,
+    source_id: filters.source_id,
+    cutoff_step: filters.cutoff_step,
+  });
+  return fetchEndpoint<SensorAnalyticsResponse>(`/api/analytics/sensors${qs}`, signal);
+}
+
+export function fetchQualityAnalytics(
+  signal?: AbortSignal,
+): Promise<QualityAnalyticsResponse> {
+  return fetchEndpoint<QualityAnalyticsResponse>("/api/analytics/quality", signal);
+}
+
+export function fetchAvailabilityAnalytics(
+  filters: {
+    dataset: "thermal" | "weather";
+    scenario_id?: string | null;
+    source_id?: string | null;
+    cutoff_step?: number | null;
+  },
+  signal?: AbortSignal,
+): Promise<AvailabilityAnalyticsResponse> {
+  const qs = buildQuery({
+    dataset: filters.dataset,
+    scenario_id: filters.scenario_id,
+    source_id: filters.dataset === "thermal" ? filters.source_id : null,
+    cutoff_step: filters.cutoff_step,
+  });
+  return fetchEndpoint<AvailabilityAnalyticsResponse>(
+    `/api/analytics/availability${qs}`,
+    signal,
+  );
+}

@@ -1,0 +1,115 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap");
+
+:root {
+  /* Palette — Ivory, Forest Green, Terracotta, Muted Amber */
+  --ivory-canvas: #f4f1ea;
+  --ivory-subtle: #faf8f3;
+  --ivory-surface: #ffffff;
+  --ivory-rule: #e4dfd4;
+  --ivory-rule-strong: #d2cbbe;
+
+  --forest-950: #1b2e26;
+  --forest-900: #233b31;
+  --forest-800: #304d40;
+  --forest-700: #3d604f;
+  --forest-600: #4d7560;
+  --forest-soft: #e7efe9;
+  --forest-border: #c5d6c9;
+
+  --terracotta-700: #8c3d29;
+  --terracotta-600: #b25238;
+  --terracotta-500: #c86a4f;
+  --terracotta-soft: #f7e8e3;
+  --terracotta-border: #e5bfb3;
+
+  --amber-800: #76581c;
+  --amber-600: #b88a32;
+  --amber-500: #d1a752;
+  --amber-soft: #f6eedb;
+  --amber-border: #e3d0a0;
+
+  /* Ink & Neutrals */
+  --ink-primary: #252b27;
+  --ink-secondary: #4e5750;
+  --ink-muted: #707870;
+  --ink-faint: #929990;
+
+  /* Typography */
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Radii & Elevation */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --shadow-card: 0 1px 2px rgba(27, 46, 38, 0.04), 0 4px 14px rgba(27, 46, 38, 0.03);
+  --shadow-elevated: 0 6px 24px rgba(27, 46, 38, 0.08);
+
+  /* Layout */
+  --sidebar-width: 260px;
+
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  background-color: var(--ivory-canvas);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  background-color: var(--ivory-canvas);
+  color: var(--ink-primary);
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--forest-600);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

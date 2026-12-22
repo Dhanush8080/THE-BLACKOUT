@@ -1,0 +1,32 @@
+{
+    "terrain": {
+        "file": "terrain",
+        "original_rows": 4186,
+        "cleaned_rows": 4096,
+        "duplicates_removed": 90,
+        "remaining_duplicates": 0,
+        "missing_values": {
+            "fuel_moisture": 130
+        }
+    },
+    "weather": {
+        "file": "weather",
+        "original_rows": 1571,
+        "cleaned_rows": 1536,
+        "duplicates_removed": 35,
+        "remaining_duplicates": 0,
+        "missing_values": {
+            "wind_speed": 75
+        }
+    },
+    "historical_transitions": {
+        "file": "historical_transitions",
+        "original_rows": 12120,
+        "cleaned_rows": 12000,
+        "duplicates_removed": 120,
+        "remaining_duplicates": 0,
+        "missing_values": {
+            "moisture": 300
+        }
+    }
+}

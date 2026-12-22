@@ -1,0 +1,356 @@
+{
+    "project": "THE BLACKOUT",
+    "files": {
+        "thermal_packets": {
+            "path": "thermal_packets.csv",
+            "rows": 60533,
+            "columns": [
+                "scenario_id",
+                "packet_id",
+                "source_id",
+                "cell_id",
+                "event_step",
+                "available_step",
+                "thermal_value",
+                "thermal_unit",
+                "quality_hint"
+            ],
+            "missing_values": {
+                "thermal_value": 1977
+            },
+            "exact_duplicate_rows": 1354,
+            "missing_expected_columns": [],
+            "timing": {
+                "event_step_min": 0,
+                "event_step_max": 72,
+                "available_step_min": 0,
+                "available_step_max": 84,
+                "arrival_delay_distribution": {
+                    "0": 13817,
+                    "1": 15014,
+                    "2": 10395,
+                    "3": 6637,
+                    "4": 4905,
+                    "6": 4285,
+                    "9": 3376,
+                    "12": 2104
+                },
+                "invalid_arrival_records": 0
+            },
+            "duplicate_packet_ids": 1354
+        },
+        "weather_packets": {
+            "path": "weather_packets.csv",
+            "rows": 4087,
+            "columns": [
+                "scenario_id",
+                "packet_id",
+                "station_id",
+                "event_step",
+                "available_step",
+                "x_m",
+                "y_m",
+                "wind_speed",
+                "speed_unit",
+                "wind_from_deg",
+                "temp_c",
+                "humidity_pct"
+            ],
+            "missing_values": {
+                "wind_speed": 189,
+                "wind_from_deg": 166,
+                "temp_c": 202,
+                "humidity_pct": 164
+            },
+            "exact_duplicate_rows": 171,
+            "missing_expected_columns": [],
+            "timing": {
+                "event_step_min": 0,
+                "event_step_max": 72,
+                "available_step_min": 0,
+                "available_step_max": 84,
+                "arrival_delay_distribution": {
+                    "0": 1296,
+                    "1": 892,
+                    "2": 677,
+                    "3": 481,
+                    "4": 10,
+                    "5": 341,
+                    "6": 6,
+                    "7": 6,
+                    "8": 260,
+                    "10": 2,
+                    "11": 2,
+                    "12": 114
+                },
+                "invalid_arrival_records": 0
+            },
+            "duplicate_packet_ids": 171
+        },
+        "calibration_truth": {
+            "path": "calibration_truth.csv",
+            "rows": 20480,
+            "columns": [
+                "scenario_id",
+                "cutoff_step",
+                "cell_id",
+                "burning_now",
+                "affected_now",
+                "new_affected_3",
+                "new_affected_6",
+                "burnable"
+            ],
+            "missing_values": {},
+            "exact_duplicate_rows": 0,
+            "missing_expected_columns": [],
+            "label_values": {
+                "burning_now": [
+                    0,
+                    1
+                ],
+                "affected_now": [
+                    0,
+                    1
+                ],
+                "new_affected_3": [
+                    0,
+                    1
+                ],
+                "new_affected_6": [
+                    0,
+                    1
+                ],
+                "burnable": [
+                    0,
+                    1
+                ]
+            }
+        },
+        "checkpoints": {
+            "path": "checkpoints.csv",
+            "rows": 15,
+            "columns": [
+                "scenario_id",
+                "cutoff_step",
+                "cutoff_minute",
+                "forecast_horizon_steps_1",
+                "forecast_horizon_steps_2"
+            ],
+            "missing_values": {},
+            "exact_duplicate_rows": 0,
+            "missing_expected_columns": []
+        },
+        "scenario_catalog": {
+            "path": "scenario_catalog.csv",
+            "rows": 3,
+            "columns": [
+                "scenario_id",
+                "split",
+                "initial_step",
+                "last_truth_step",
+                "initial_ignition_cell"
+            ],
+            "missing_values": {},
+            "exact_duplicate_rows": 0,
+            "missing_expected_columns": []
+        },
+        "sensor_sources": {
+            "path": "sensor_sources.csv",
+            "rows": 4,
+            "columns": [
+                "source_id",
+                "sensor_type",
+                "thermal_units",
+                "description"
+            ],
+            "missing_values": {},
+            "exact_duplicate_rows": 0,
+            "missing_expected_columns": []
+        },
+        "terrain": {
+            "path": "core_reference/terrain.csv",
+            "rows": 4186,
+            "columns": [
+                "cell_id",
+                "x_m",
+                "y_m",
+                "elevation",
+                "elevation_unit",
+                "fuel_density",
+                "fuel_moisture",
+                "land_cover"
+            ],
+            "missing_values": {
+                "fuel_moisture": 134
+            },
+            "exact_duplicate_rows": 90,
+            "missing_expected_columns": [],
+            "sentinel_values": {
+                "x_m": 0,
+                "y_m": 0,
+                "elevation": 0,
+                "fuel_density": 71,
+                "fuel_moisture": 0
+            }
+        },
+        "reference_weather": {
+            "path": "core_reference/weather.csv",
+            "rows": 1571,
+            "columns": [
+                "station_id",
+                "hour",
+                "x_m",
+                "y_m",
+                "wind_speed",
+                "speed_unit",
+                "wind_from_deg",
+                "temp_c",
+                "humidity_pct"
+            ],
+            "missing_values": {
+                "wind_speed": 75
+            },
+            "exact_duplicate_rows": 35,
+            "missing_expected_columns": []
+        },
+        "resources": {
+            "path": "core_reference/resources.csv",
+            "rows": 6,
+            "columns": [
+                "unit_id",
+                "start_cell",
+                "speed_m_per_min",
+                "capacity_cells",
+                "cooldown_min"
+            ],
+            "missing_values": {},
+            "exact_duplicate_rows": 0,
+            "missing_expected_columns": []
+        },
+        "historical_transitions": {
+            "path": "core_reference/historical_transitions.csv",
+            "rows": 12120,
+            "columns": [
+                "scenario_id",
+                "fuel_density",
+                "moisture",
+                "slope_deg",
+                "wind_toward_target_ms",
+                "distance_m",
+                "ignited_next_step"
+            ],
+            "missing_values": {
+                "moisture": 303
+            },
+            "exact_duplicate_rows": 120,
+            "missing_expected_columns": []
+        }
+    },
+    "checks": [
+        {
+            "name": "thermal_packets: expected columns",
+            "passed": true,
+            "details": "Missing columns: []"
+        },
+        {
+            "name": "weather_packets: expected columns",
+            "passed": true,
+            "details": "Missing columns: []"
+        },
+        {
+            "name": "calibration_truth: expected columns",
+            "passed": true,
+            "details": "Missing columns: []"
+        },
+        {
+            "name": "checkpoints: expected columns",
+            "passed": true,
+            "details": "Missing columns: []"
+        },
+        {
+            "name": "scenario_catalog: expected columns",
+            "passed": true,
+            "details": "Missing columns: []"
+        },
+        {
+            "name": "sensor_sources: expected columns",
+            "passed": true,
+            "details": "Missing columns: []"
+        },
+        {
+            "name": "terrain: expected columns",
+            "passed": true,
+            "details": "Missing columns: []"
+        },
+        {
+            "name": "reference_weather: expected columns",
+            "passed": true,
+            "details": "Missing columns: []"
+        },
+        {
+            "name": "resources: expected columns",
+            "passed": true,
+            "details": "Missing columns: []"
+        },
+        {
+            "name": "historical_transitions: expected columns",
+            "passed": true,
+            "details": "Missing columns: []"
+        },
+        {
+            "name": "Three expected scenarios",
+            "passed": true,
+            "details": "['BLIND01', 'BLIND02', 'CAL01']"
+        },
+        {
+            "name": "64 x 64 terrain coordinate grid",
+            "passed": true,
+            "details": "X=64, Y=64"
+        },
+        {
+            "name": "4096 unique terrain cells",
+            "passed": true,
+            "details": "Unique cells=4096"
+        },
+        {
+            "name": "thermal_packets: arrival is not before event",
+            "passed": true,
+            "details": "Invalid records=0"
+        },
+        {
+            "name": "weather_packets: arrival is not before event",
+            "passed": true,
+            "details": "Invalid records=0"
+        },
+        {
+            "name": "CAL01: checkpoint steps",
+            "passed": true,
+            "details": "[18, 30, 42, 54, 66]"
+        },
+        {
+            "name": "BLIND01: checkpoint steps",
+            "passed": true,
+            "details": "[18, 30, 42, 54, 66]"
+        },
+        {
+            "name": "BLIND02: checkpoint steps",
+            "passed": true,
+            "details": "[18, 30, 42, 54, 66]"
+        },
+        {
+            "name": "Six response units",
+            "passed": true,
+            "details": "Units=6"
+        }
+    ],
+    "errors": [],
+    "warnings": [],
+    "summary": {
+        "total_files_expected": 10,
+        "files_found": 10,
+        "checks_passed": 19,
+        "checks_failed": 0,
+        "errors": 0,
+        "warnings": 0
+    }
+}

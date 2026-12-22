@@ -1,0 +1,309 @@
+{
+    "project": "THE BLACKOUT",
+    "validation": "Checkpoint Integrity",
+    "files_checked": 30,
+    "passed": 30,
+    "failed": 0,
+    "results": [
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_018_thermal.csv",
+            "scenario": "CAL01",
+            "cutoff_step": 18,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 4948,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_018_weather.csv",
+            "scenario": "CAL01",
+            "cutoff_step": 18,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 357,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_030_thermal.csv",
+            "scenario": "CAL01",
+            "cutoff_step": 30,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 7851,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_030_weather.csv",
+            "scenario": "CAL01",
+            "cutoff_step": 30,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 530,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_042_thermal.csv",
+            "scenario": "CAL01",
+            "cutoff_step": 42,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 10666,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_042_weather.csv",
+            "scenario": "CAL01",
+            "cutoff_step": 42,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 704,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_054_thermal.csv",
+            "scenario": "CAL01",
+            "cutoff_step": 54,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 13821,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_054_weather.csv",
+            "scenario": "CAL01",
+            "cutoff_step": 54,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 913,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_066_thermal.csv",
+            "scenario": "CAL01",
+            "cutoff_step": 66,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 17128,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_066_weather.csv",
+            "scenario": "CAL01",
+            "cutoff_step": 66,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 1144,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_018_thermal.csv",
+            "scenario": "BLIND01",
+            "cutoff_step": 18,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 4973,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_018_weather.csv",
+            "scenario": "BLIND01",
+            "cutoff_step": 18,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 342,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_030_thermal.csv",
+            "scenario": "BLIND01",
+            "cutoff_step": 30,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 7980,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_030_weather.csv",
+            "scenario": "BLIND01",
+            "cutoff_step": 30,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 513,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_042_thermal.csv",
+            "scenario": "BLIND01",
+            "cutoff_step": 42,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 10683,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_042_weather.csv",
+            "scenario": "BLIND01",
+            "cutoff_step": 42,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 700,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_054_thermal.csv",
+            "scenario": "BLIND01",
+            "cutoff_step": 54,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 13853,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_054_weather.csv",
+            "scenario": "BLIND01",
+            "cutoff_step": 54,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 895,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_066_thermal.csv",
+            "scenario": "BLIND01",
+            "cutoff_step": 66,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 17105,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_066_weather.csv",
+            "scenario": "BLIND01",
+            "cutoff_step": 66,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 1123,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_018_thermal.csv",
+            "scenario": "BLIND02",
+            "cutoff_step": 18,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 4971,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_018_weather.csv",
+            "scenario": "BLIND02",
+            "cutoff_step": 18,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 337,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_030_thermal.csv",
+            "scenario": "BLIND02",
+            "cutoff_step": 30,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 7973,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_030_weather.csv",
+            "scenario": "BLIND02",
+            "cutoff_step": 30,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 515,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_042_thermal.csv",
+            "scenario": "BLIND02",
+            "cutoff_step": 42,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 10727,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_042_weather.csv",
+            "scenario": "BLIND02",
+            "cutoff_step": 42,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 689,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_054_thermal.csv",
+            "scenario": "BLIND02",
+            "cutoff_step": 54,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 13867,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_054_weather.csv",
+            "scenario": "BLIND02",
+            "cutoff_step": 54,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 892,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_066_thermal.csv",
+            "scenario": "BLIND02",
+            "cutoff_step": 66,
+            "type": "thermal",
+            "passed": true,
+            "errors": [],
+            "records": 17104,
+            "duplicate_packet_ids": 0
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_066_weather.csv",
+            "scenario": "BLIND02",
+            "cutoff_step": 66,
+            "type": "weather",
+            "passed": true,
+            "errors": [],
+            "records": 1133,
+            "duplicate_packet_ids": 0
+        }
+    ]
+}

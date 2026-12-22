@@ -1,0 +1,190 @@
+{
+    "project": "THE BLACKOUT",
+    "operation": "Exact duplicate removal",
+    "files_processed": 30,
+    "total_rows_before": 178704,
+    "total_rows_after": 174437,
+    "total_duplicates_removed": 4267,
+    "files": [
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_018_thermal.csv",
+            "rows_before": 5079,
+            "rows_after": 4973,
+            "exact_duplicates_removed": 106
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_018_weather.csv",
+            "rows_before": 357,
+            "rows_after": 342,
+            "exact_duplicates_removed": 15
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_030_thermal.csv",
+            "rows_before": 8143,
+            "rows_after": 7980,
+            "exact_duplicates_removed": 163
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_030_weather.csv",
+            "rows_before": 537,
+            "rows_after": 513,
+            "exact_duplicates_removed": 24
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_042_thermal.csv",
+            "rows_before": 10897,
+            "rows_after": 10683,
+            "exact_duplicates_removed": 214
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_042_weather.csv",
+            "rows_before": 733,
+            "rows_after": 700,
+            "exact_duplicates_removed": 33
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_054_thermal.csv",
+            "rows_before": 14140,
+            "rows_after": 13853,
+            "exact_duplicates_removed": 287
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_054_weather.csv",
+            "rows_before": 934,
+            "rows_after": 895,
+            "exact_duplicates_removed": 39
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_066_thermal.csv",
+            "rows_before": 17455,
+            "rows_after": 17105,
+            "exact_duplicates_removed": 350
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_066_weather.csv",
+            "rows_before": 1172,
+            "rows_after": 1123,
+            "exact_duplicates_removed": 49
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_018_thermal.csv",
+            "rows_before": 5090,
+            "rows_after": 4971,
+            "exact_duplicates_removed": 119
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_018_weather.csv",
+            "rows_before": 348,
+            "rows_after": 337,
+            "exact_duplicates_removed": 11
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_030_thermal.csv",
+            "rows_before": 8179,
+            "rows_after": 7973,
+            "exact_duplicates_removed": 206
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_030_weather.csv",
+            "rows_before": 540,
+            "rows_after": 515,
+            "exact_duplicates_removed": 25
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_042_thermal.csv",
+            "rows_before": 10997,
+            "rows_after": 10727,
+            "exact_duplicates_removed": 270
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_042_weather.csv",
+            "rows_before": 725,
+            "rows_after": 689,
+            "exact_duplicates_removed": 36
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_054_thermal.csv",
+            "rows_before": 14219,
+            "rows_after": 13867,
+            "exact_duplicates_removed": 352
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_054_weather.csv",
+            "rows_before": 936,
+            "rows_after": 892,
+            "exact_duplicates_removed": 44
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_066_thermal.csv",
+            "rows_before": 17531,
+            "rows_after": 17104,
+            "exact_duplicates_removed": 427
+        },
+        {
+            "file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_066_weather.csv",
+            "rows_before": 1187,
+            "rows_after": 1133,
+            "exact_duplicates_removed": 54
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_018_thermal.csv",
+            "rows_before": 5069,
+            "rows_after": 4948,
+            "exact_duplicates_removed": 121
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_018_weather.csv",
+            "rows_before": 376,
+            "rows_after": 357,
+            "exact_duplicates_removed": 19
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_030_thermal.csv",
+            "rows_before": 8036,
+            "rows_after": 7851,
+            "exact_duplicates_removed": 185
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_030_weather.csv",
+            "rows_before": 553,
+            "rows_after": 530,
+            "exact_duplicates_removed": 23
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_042_thermal.csv",
+            "rows_before": 10916,
+            "rows_after": 10666,
+            "exact_duplicates_removed": 250
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_042_weather.csv",
+            "rows_before": 735,
+            "rows_after": 704,
+            "exact_duplicates_removed": 31
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_054_thermal.csv",
+            "rows_before": 14142,
+            "rows_after": 13821,
+            "exact_duplicates_removed": 321
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_054_weather.csv",
+            "rows_before": 954,
+            "rows_after": 913,
+            "exact_duplicates_removed": 41
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_066_thermal.csv",
+            "rows_before": 17533,
+            "rows_after": 17128,
+            "exact_duplicates_removed": 405
+        },
+        {
+            "file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_066_weather.csv",
+            "rows_before": 1191,
+            "rows_after": 1144,
+            "exact_duplicates_removed": 47
+        }
+    ]
+}

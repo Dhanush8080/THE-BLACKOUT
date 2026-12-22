@@ -1,0 +1,40 @@
+{
+    "terrain": {
+        "rows": 4096,
+        "checks": {
+            "file_exists": true,
+            "no_exact_duplicates": true,
+            "no_empty_dataframe": true,
+            "columns_present": true,
+            "4096_unique_cells": true,
+            "no_duplicate_cell_ids": true
+        },
+        "missing_values": {
+            "fuel_moisture": 130
+        }
+    },
+    "weather": {
+        "rows": 1536,
+        "checks": {
+            "file_exists": true,
+            "no_exact_duplicates": true,
+            "no_empty_dataframe": true,
+            "columns_present": true
+        },
+        "missing_values": {
+            "wind_speed": 75
+        }
+    },
+    "historical_transitions": {
+        "rows": 12000,
+        "checks": {
+            "file_exists": true,
+            "no_exact_duplicates": true,
+            "no_empty_dataframe": true,
+            "columns_present": true
+        },
+        "missing_values": {
+            "moisture": 300
+        }
+    }
+}

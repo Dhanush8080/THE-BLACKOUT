@@ -1,0 +1,194 @@
+{
+    "project": "THE BLACKOUT",
+    "data_type": "synthetic benchmark",
+    "grid": {
+        "width": 64,
+        "height": 64,
+        "cell_count": 4096,
+        "cell_resolution_m": 100
+    },
+    "simulation": {
+        "step_minutes": 10,
+        "forecast_horizons_steps": [
+            3,
+            6
+        ]
+    },
+    "scenarios": {
+        "CAL01": {
+            "split": "calibration",
+            "initial_step": 0,
+            "last_truth_step": 72,
+            "initial_ignition_cell": "C2015"
+        },
+        "BLIND01": {
+            "split": "blind",
+            "initial_step": 0,
+            "last_truth_step": 72,
+            "initial_ignition_cell": "C2015"
+        },
+        "BLIND02": {
+            "split": "blind",
+            "initial_step": 0,
+            "last_truth_step": 72,
+            "initial_ignition_cell": "C2015"
+        }
+    },
+    "files": {
+        "thermal_packets": {
+            "exists": true,
+            "rows": 60533,
+            "columns": [
+                "scenario_id",
+                "packet_id",
+                "source_id",
+                "cell_id",
+                "event_step",
+                "available_step",
+                "thermal_value",
+                "thermal_unit",
+                "quality_hint"
+            ],
+            "missing_values": {
+                "thermal_value": 1977
+            }
+        },
+        "weather_packets": {
+            "exists": true,
+            "rows": 4087,
+            "columns": [
+                "scenario_id",
+                "packet_id",
+                "station_id",
+                "event_step",
+                "available_step",
+                "x_m",
+                "y_m",
+                "wind_speed",
+                "speed_unit",
+                "wind_from_deg",
+                "temp_c",
+                "humidity_pct"
+            ],
+            "missing_values": {
+                "wind_speed": 189,
+                "wind_from_deg": 166,
+                "temp_c": 202,
+                "humidity_pct": 164
+            }
+        },
+        "calibration_truth": {
+            "exists": true,
+            "rows": 20480,
+            "columns": [
+                "scenario_id",
+                "cutoff_step",
+                "cell_id",
+                "burning_now",
+                "affected_now",
+                "new_affected_3",
+                "new_affected_6",
+                "burnable"
+            ],
+            "missing_values": {}
+        },
+        "checkpoints": {
+            "exists": true,
+            "rows": 15,
+            "columns": [
+                "scenario_id",
+                "cutoff_step",
+                "cutoff_minute",
+                "forecast_horizon_steps_1",
+                "forecast_horizon_steps_2"
+            ],
+            "missing_values": {}
+        },
+        "scenario_catalog": {
+            "exists": true,
+            "rows": 3,
+            "columns": [
+                "scenario_id",
+                "split",
+                "initial_step",
+                "last_truth_step",
+                "initial_ignition_cell"
+            ],
+            "missing_values": {}
+        },
+        "sensor_sources": {
+            "exists": true,
+            "rows": 4,
+            "columns": [
+                "source_id",
+                "sensor_type",
+                "thermal_units",
+                "description"
+            ],
+            "missing_values": {}
+        },
+        "terrain_cleaned": {
+            "exists": true,
+            "rows": 4096,
+            "columns": [
+                "cell_id",
+                "x_m",
+                "y_m",
+                "elevation",
+                "elevation_unit",
+                "fuel_density",
+                "fuel_moisture",
+                "land_cover"
+            ],
+            "missing_values": {
+                "fuel_moisture": 130
+            }
+        },
+        "weather_reference_cleaned": {
+            "exists": true,
+            "rows": 1536,
+            "columns": [
+                "station_id",
+                "hour",
+                "x_m",
+                "y_m",
+                "wind_speed",
+                "speed_unit",
+                "wind_from_deg",
+                "temp_c",
+                "humidity_pct"
+            ],
+            "missing_values": {
+                "wind_speed": 75
+            }
+        },
+        "historical_transitions_cleaned": {
+            "exists": true,
+            "rows": 12000,
+            "columns": [
+                "scenario_id",
+                "fuel_density",
+                "moisture",
+                "slope_deg",
+                "wind_toward_target_ms",
+                "distance_m",
+                "ignited_next_step"
+            ],
+            "missing_values": {
+                "moisture": 300
+            }
+        },
+        "resources": {
+            "exists": true,
+            "rows": 6,
+            "columns": [
+                "unit_id",
+                "start_cell",
+                "speed_m_per_min",
+                "capacity_cells",
+                "cooldown_min"
+            ],
+            "missing_values": {}
+        }
+    }
+}

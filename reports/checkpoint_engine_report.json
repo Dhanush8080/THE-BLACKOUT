@@ -1,0 +1,478 @@
+{
+    "project": "THE BLACKOUT",
+    "engine": "Checkpoint Data Engine",
+    "scenarios_processed": [
+        "CAL01",
+        "BLIND01",
+        "BLIND02"
+    ],
+    "checkpoint_count": 15,
+    "filter_rule": "available_step <= cutoff_step",
+    "checkpoints": [
+        {
+            "scenario_id": "CAL01",
+            "cutoff_step": 18,
+            "cutoff_minute": 180,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20193,
+                "usable_packets": 5069,
+                "delayed_packets_excluded": 877,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 2214,
+                "source_distribution": {
+                    "GROUND_A": 1433,
+                    "SAT_A": 1254,
+                    "DRONE_A": 1206,
+                    "DRONE_B": 1176
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1369,
+                "usable_packets": 376,
+                "delayed_packets_excluded": 41,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_018_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_018_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "CAL01",
+            "cutoff_step": 30,
+            "cutoff_minute": 300,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20193,
+                "usable_packets": 8036,
+                "delayed_packets_excluded": 680,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 2652,
+                "source_distribution": {
+                    "GROUND_A": 2470,
+                    "DRONE_B": 2018,
+                    "SAT_A": 1814,
+                    "DRONE_A": 1734
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1369,
+                "usable_packets": 553,
+                "delayed_packets_excluded": 40,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_030_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_030_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "CAL01",
+            "cutoff_step": 42,
+            "cutoff_minute": 420,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20193,
+                "usable_packets": 10916,
+                "delayed_packets_excluded": 798,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 2885,
+                "source_distribution": {
+                    "GROUND_A": 3524,
+                    "DRONE_B": 2851,
+                    "DRONE_A": 2311,
+                    "SAT_A": 2230
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1369,
+                "usable_packets": 735,
+                "delayed_packets_excluded": 52,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_042_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_042_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "CAL01",
+            "cutoff_step": 54,
+            "cutoff_minute": 540,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20193,
+                "usable_packets": 14142,
+                "delayed_packets_excluded": 822,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 3138,
+                "source_distribution": {
+                    "GROUND_A": 4529,
+                    "DRONE_B": 3364,
+                    "DRONE_A": 3152,
+                    "SAT_A": 3097
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1369,
+                "usable_packets": 954,
+                "delayed_packets_excluded": 54,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_054_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_054_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "CAL01",
+            "cutoff_step": 66,
+            "cutoff_minute": 660,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20193,
+                "usable_packets": 17533,
+                "delayed_packets_excluded": 869,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 3347,
+                "source_distribution": {
+                    "GROUND_A": 5603,
+                    "DRONE_A": 4007,
+                    "DRONE_B": 3975,
+                    "SAT_A": 3948
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1369,
+                "usable_packets": 1191,
+                "delayed_packets_excluded": 56,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_066_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\CAL01\\CAL01_step_066_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "BLIND01",
+            "cutoff_step": 18,
+            "cutoff_minute": 180,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20119,
+                "usable_packets": 5079,
+                "delayed_packets_excluded": 873,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 2257,
+                "source_distribution": {
+                    "GROUND_A": 1411,
+                    "SAT_A": 1270,
+                    "DRONE_B": 1207,
+                    "DRONE_A": 1191
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1356,
+                "usable_packets": 357,
+                "delayed_packets_excluded": 48,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_018_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_018_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "BLIND01",
+            "cutoff_step": 30,
+            "cutoff_minute": 300,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20119,
+                "usable_packets": 8143,
+                "delayed_packets_excluded": 615,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 2669,
+                "source_distribution": {
+                    "GROUND_A": 2455,
+                    "DRONE_B": 2075,
+                    "SAT_A": 1844,
+                    "DRONE_A": 1769
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1356,
+                "usable_packets": 537,
+                "delayed_packets_excluded": 51,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_030_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_030_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "BLIND01",
+            "cutoff_step": 42,
+            "cutoff_minute": 420,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20119,
+                "usable_packets": 10897,
+                "delayed_packets_excluded": 797,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 2890,
+                "source_distribution": {
+                    "GROUND_A": 3484,
+                    "DRONE_B": 2851,
+                    "DRONE_A": 2318,
+                    "SAT_A": 2244
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1356,
+                "usable_packets": 733,
+                "delayed_packets_excluded": 36,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_042_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_042_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "BLIND01",
+            "cutoff_step": 54,
+            "cutoff_minute": 540,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20119,
+                "usable_packets": 14140,
+                "delayed_packets_excluded": 774,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 3149,
+                "source_distribution": {
+                    "GROUND_A": 4532,
+                    "DRONE_B": 3338,
+                    "DRONE_A": 3162,
+                    "SAT_A": 3108
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1356,
+                "usable_packets": 934,
+                "delayed_packets_excluded": 53,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_054_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_054_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "BLIND01",
+            "cutoff_step": 66,
+            "cutoff_minute": 660,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20119,
+                "usable_packets": 17455,
+                "delayed_packets_excluded": 879,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 3329,
+                "source_distribution": {
+                    "GROUND_A": 5575,
+                    "DRONE_A": 3999,
+                    "SAT_A": 3949,
+                    "DRONE_B": 3932
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1356,
+                "usable_packets": 1172,
+                "delayed_packets_excluded": 60,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_066_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\BLIND01\\BLIND01_step_066_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "BLIND02",
+            "cutoff_step": 18,
+            "cutoff_minute": 180,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20221,
+                "usable_packets": 5090,
+                "delayed_packets_excluded": 872,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 2246,
+                "source_distribution": {
+                    "GROUND_A": 1450,
+                    "SAT_A": 1274,
+                    "DRONE_A": 1188,
+                    "DRONE_B": 1178
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1362,
+                "usable_packets": 348,
+                "delayed_packets_excluded": 60,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_018_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_018_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "BLIND02",
+            "cutoff_step": 30,
+            "cutoff_minute": 300,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20221,
+                "usable_packets": 8179,
+                "delayed_packets_excluded": 643,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 2649,
+                "source_distribution": {
+                    "GROUND_A": 2488,
+                    "DRONE_B": 2041,
+                    "SAT_A": 1860,
+                    "DRONE_A": 1790
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1362,
+                "usable_packets": 540,
+                "delayed_packets_excluded": 49,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_030_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_030_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "BLIND02",
+            "cutoff_step": 42,
+            "cutoff_minute": 420,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20221,
+                "usable_packets": 10997,
+                "delayed_packets_excluded": 788,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 2859,
+                "source_distribution": {
+                    "GROUND_A": 3534,
+                    "DRONE_B": 2848,
+                    "DRONE_A": 2324,
+                    "SAT_A": 2291
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1362,
+                "usable_packets": 725,
+                "delayed_packets_excluded": 43,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_042_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_042_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "BLIND02",
+            "cutoff_step": 54,
+            "cutoff_minute": 540,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20221,
+                "usable_packets": 14219,
+                "delayed_packets_excluded": 811,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 3099,
+                "source_distribution": {
+                    "GROUND_A": 4570,
+                    "DRONE_B": 3341,
+                    "DRONE_A": 3169,
+                    "SAT_A": 3139
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1362,
+                "usable_packets": 936,
+                "delayed_packets_excluded": 57,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_054_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_054_weather.csv"
+            }
+        },
+        {
+            "scenario_id": "BLIND02",
+            "cutoff_step": 66,
+            "cutoff_minute": 660,
+            "filter_rule": "available_step <= cutoff_step",
+            "thermal": {
+                "total_scenario_packets": 20221,
+                "usable_packets": 17531,
+                "delayed_packets_excluded": 890,
+                "future_event_packets_available": 0,
+                "unique_sources": 4,
+                "unique_cells_observed": 3298,
+                "source_distribution": {
+                    "GROUND_A": 5582,
+                    "DRONE_A": 4018,
+                    "SAT_A": 4014,
+                    "DRONE_B": 3917
+                }
+            },
+            "weather": {
+                "total_scenario_packets": 1362,
+                "usable_packets": 1187,
+                "delayed_packets_excluded": 52,
+                "future_event_packets_available": 0,
+                "unique_stations": 64
+            },
+            "outputs": {
+                "thermal_file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_066_thermal.csv",
+                "weather_file": "data\\processed\\checkpoints\\BLIND02\\BLIND02_step_066_weather.csv"
+            }
+        }
+    ]
+}

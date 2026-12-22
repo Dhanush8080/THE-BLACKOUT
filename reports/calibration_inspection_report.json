@@ -1,0 +1,47 @@
+{
+    "rows": 20480,
+    "columns": [
+        "scenario_id",
+        "cutoff_step",
+        "cell_id",
+        "burning_now",
+        "affected_now",
+        "new_affected_3",
+        "new_affected_6",
+        "burnable"
+    ],
+    "missing_values": {},
+    "exact_duplicates": 0,
+    "scenarios": [
+        "CAL01"
+    ],
+    "checkpoint_steps": [
+        18,
+        30,
+        42,
+        54,
+        66
+    ],
+    "label_distributions": {
+        "burning_now": {
+            "0": 19037,
+            "1": 1443
+        },
+        "affected_now": {
+            "0": 13550,
+            "1": 6930
+        },
+        "new_affected_3": {
+            "0": 19583,
+            "1": 897
+        },
+        "new_affected_6": {
+            "0": 18787,
+            "1": 1693
+        },
+        "burnable": {
+            "1": 19450,
+            "0": 1030
+        }
+    }
+}

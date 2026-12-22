@@ -1,0 +1,119 @@
+{
+    "terrain": {
+        "rows": 4186,
+        "columns": [
+            "cell_id",
+            "x_m",
+            "y_m",
+            "elevation",
+            "elevation_unit",
+            "fuel_density",
+            "fuel_moisture",
+            "land_cover"
+        ],
+        "exact_duplicate_rows": 90,
+        "missing_values": {
+            "fuel_moisture": 134
+        },
+        "sentinel_minus_999": {
+            "x_m": 0,
+            "y_m": 0,
+            "elevation": 0,
+            "fuel_density": 71,
+            "fuel_moisture": 0
+        },
+        "unique_cells": 4096,
+        "duplicate_cell_rows": 90,
+        "duplicate_cell_examples": [
+            "C1493",
+            "C3392",
+            "C3569",
+            "C0603",
+            "C1536",
+            "C0871",
+            "C3497",
+            "C3314",
+            "C1820",
+            "C3841"
+        ]
+    },
+    "weather": {
+        "rows": 1571,
+        "columns": [
+            "station_id",
+            "hour",
+            "x_m",
+            "y_m",
+            "wind_speed",
+            "speed_unit",
+            "wind_from_deg",
+            "temp_c",
+            "humidity_pct"
+        ],
+        "exact_duplicate_rows": 35,
+        "missing_values": {
+            "wind_speed": 75
+        },
+        "sentinel_minus_999": {
+            "hour": 0,
+            "x_m": 0,
+            "y_m": 0,
+            "wind_speed": 0,
+            "wind_from_deg": 0,
+            "temp_c": 0,
+            "humidity_pct": 0
+        },
+        "speed_units": {
+            "km/h": 815,
+            "m/s": 756
+        }
+    },
+    "historical_transitions": {
+        "rows": 12120,
+        "columns": [
+            "scenario_id",
+            "fuel_density",
+            "moisture",
+            "slope_deg",
+            "wind_toward_target_ms",
+            "distance_m",
+            "ignited_next_step"
+        ],
+        "exact_duplicate_rows": 120,
+        "missing_values": {
+            "moisture": 303
+        },
+        "sentinel_minus_999": {
+            "scenario_id": 0,
+            "fuel_density": 0,
+            "moisture": 0,
+            "slope_deg": 0,
+            "wind_toward_target_ms": 0,
+            "distance_m": 0,
+            "ignited_next_step": 0
+        },
+        "scenario_id_type": "int64",
+        "scenario_id_values": [
+            64,
+            34,
+            25,
+            105,
+            86,
+            83,
+            119,
+            16,
+            48,
+            67,
+            80,
+            41,
+            31,
+            32,
+            101,
+            62,
+            79,
+            68,
+            88,
+            65
+        ]
+    }
+}

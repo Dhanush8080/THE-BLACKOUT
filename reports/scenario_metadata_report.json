@@ -1,0 +1,245 @@
+{
+    "scenario_catalog": {
+        "rows": 3,
+        "columns": [
+            "scenario_id",
+            "split",
+            "initial_step",
+            "last_truth_step",
+            "initial_ignition_cell"
+        ],
+        "missing_values": {},
+        "records": [
+            {
+                "scenario_id": "CAL01",
+                "split": "calibration",
+                "initial_step": 0,
+                "last_truth_step": 72,
+                "initial_ignition_cell": "C2015"
+            },
+            {
+                "scenario_id": "BLIND01",
+                "split": "blind",
+                "initial_step": 0,
+                "last_truth_step": 72,
+                "initial_ignition_cell": "C2015"
+            },
+            {
+                "scenario_id": "BLIND02",
+                "split": "blind",
+                "initial_step": 0,
+                "last_truth_step": 72,
+                "initial_ignition_cell": "C2015"
+            }
+        ]
+    },
+    "checkpoints": {
+        "rows": 15,
+        "columns": [
+            "scenario_id",
+            "cutoff_step",
+            "cutoff_minute",
+            "forecast_horizon_steps_1",
+            "forecast_horizon_steps_2"
+        ],
+        "missing_values": {},
+        "records": [
+            {
+                "scenario_id": "CAL01",
+                "cutoff_step": 18,
+                "cutoff_minute": 180,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "CAL01",
+                "cutoff_step": 30,
+                "cutoff_minute": 300,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "CAL01",
+                "cutoff_step": 42,
+                "cutoff_minute": 420,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "CAL01",
+                "cutoff_step": 54,
+                "cutoff_minute": 540,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "CAL01",
+                "cutoff_step": 66,
+                "cutoff_minute": 660,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "BLIND01",
+                "cutoff_step": 18,
+                "cutoff_minute": 180,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "BLIND01",
+                "cutoff_step": 30,
+                "cutoff_minute": 300,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "BLIND01",
+                "cutoff_step": 42,
+                "cutoff_minute": 420,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "BLIND01",
+                "cutoff_step": 54,
+                "cutoff_minute": 540,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "BLIND01",
+                "cutoff_step": 66,
+                "cutoff_minute": 660,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "BLIND02",
+                "cutoff_step": 18,
+                "cutoff_minute": 180,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "BLIND02",
+                "cutoff_step": 30,
+                "cutoff_minute": 300,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "BLIND02",
+                "cutoff_step": 42,
+                "cutoff_minute": 420,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "BLIND02",
+                "cutoff_step": 54,
+                "cutoff_minute": 540,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            },
+            {
+                "scenario_id": "BLIND02",
+                "cutoff_step": 66,
+                "cutoff_minute": 660,
+                "forecast_horizon_steps_1": 3,
+                "forecast_horizon_steps_2": 6
+            }
+        ]
+    },
+    "resources": {
+        "rows": 6,
+        "columns": [
+            "unit_id",
+            "start_cell",
+            "speed_m_per_min",
+            "capacity_cells",
+            "cooldown_min"
+        ],
+        "missing_values": {},
+        "records": [
+            {
+                "unit_id": "U1",
+                "start_cell": "C0000",
+                "speed_m_per_min": 90,
+                "capacity_cells": 8,
+                "cooldown_min": 30
+            },
+            {
+                "unit_id": "U2",
+                "start_cell": "C0063",
+                "speed_m_per_min": 80,
+                "capacity_cells": 10,
+                "cooldown_min": 40
+            },
+            {
+                "unit_id": "U3",
+                "start_cell": "C4032",
+                "speed_m_per_min": 70,
+                "capacity_cells": 12,
+                "cooldown_min": 45
+            },
+            {
+                "unit_id": "U4",
+                "start_cell": "C4095",
+                "speed_m_per_min": 100,
+                "capacity_cells": 6,
+                "cooldown_min": 25
+            },
+            {
+                "unit_id": "U5",
+                "start_cell": "C0032",
+                "speed_m_per_min": 60,
+                "capacity_cells": 14,
+                "cooldown_min": 50
+            },
+            {
+                "unit_id": "U6",
+                "start_cell": "C2048",
+                "speed_m_per_min": 85,
+                "capacity_cells": 9,
+                "cooldown_min": 35
+            }
+        ]
+    },
+    "sensor_sources": {
+        "rows": 4,
+        "columns": [
+            "source_id",
+            "sensor_type",
+            "thermal_units",
+            "description"
+        ],
+        "missing_values": {},
+        "records": [
+            {
+                "source_id": "DRONE_A",
+                "sensor_type": "mobile infrared",
+                "thermal_units": "fraction or pct",
+                "description": "Mobile regional sampling; gaps and sensor artifacts possible"
+            },
+            {
+                "source_id": "DRONE_B",
+                "sensor_type": "mobile infrared",
+                "thermal_units": "fraction or pct",
+                "description": "Independent mobile sampler; can conflict with DRONE_A"
+            },
+            {
+                "source_id": "SAT_A",
+                "sensor_type": "remote infrared",
+                "thermal_units": "fraction or pct",
+                "description": "Broad-area sampling, variable latency"
+            },
+            {
+                "source_id": "GROUND_A",
+                "sensor_type": "fixed heat nodes",
+                "thermal_units": "fraction or pct",
+                "description": "Fixed grid anchors, sparse spatial coverage"
+            }
+        ]
+    }
+}
