@@ -4,7 +4,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DATA_RAW = PROJECT_ROOT / "data" / "raw"
 DATA_PROCESSED = PROJECT_ROOT / "data" / "processed"
+DATA_PREDICTIONS = PROJECT_ROOT / "data" / "predictions"
 REPORTS = PROJECT_ROOT / "reports"
+EVALUATION_REPORTS = REPORTS / "evaluation"
 ENGINE_DIR = PROJECT_ROOT / "engine"
 ENGINE_OUTPUTS = ENGINE_DIR / "outputs"
 

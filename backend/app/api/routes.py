@@ -2,10 +2,19 @@ from collections.abc import Callable
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
+from pydantic import BaseModel, Field
 
-from app.services import analytics_service, dataset_service, engine_service
+from app.services import analytics_service, dataset_service, engine_service, evaluation_service
 
 router = APIRouter(prefix="/api", tags=["Dataset"])
+
+
+class EvaluationRequest(BaseModel):
+    filename: str = Field(..., min_length=1, description="CSV filename inside data/predictions/")
+    scenario_id: str | None = Field(default=None)
+    cutoff_step: int | None = Field(default=None)
+    target: str | None = Field(default=None)
+    threshold: float = Field(default=0.5, ge=0.0, le=1.0)
 
 
 def _call_service(handler: Callable[[], Any]) -> Any:
@@ -132,3 +141,48 @@ def engine_containment(
 @router.get("/engine/validation")
 def engine_validation():
     return _call_service(engine_service.get_engine_validation)
+
+
+@router.get("/evaluation/status")
+def evaluation_status():
+    return _call_service(evaluation_service.get_evaluation_status)
+
+
+@router.get("/evaluation/inputs")
+def evaluation_inputs():
+    return _call_service(evaluation_service.list_prediction_inputs)
+
+
+@router.post("/evaluation/validate")
+def evaluation_validate(payload: EvaluationRequest):
+    return _call_service(
+        lambda: evaluation_service.validate_prediction_file(
+            filename=payload.filename,
+            scenario_id=payload.scenario_id,
+            cutoff_step=payload.cutoff_step,
+            target=payload.target,
+        )
+    )
+
+
+@router.post("/evaluation/run")
+def evaluation_run(payload: EvaluationRequest):
+    return _call_service(
+        lambda: evaluation_service.run_evaluation(
+            filename=payload.filename,
+            scenario_id=payload.scenario_id,
+            cutoff_step=payload.cutoff_step,
+            target=payload.target,
+            threshold=payload.threshold,
+        )
+    )
+
+
+@router.get("/evaluation/reports")
+def evaluation_reports():
+    return _call_service(evaluation_service.list_evaluation_reports)
+
+
+@router.get("/evaluation/reports/{report_id}")
+def evaluation_report_detail(report_id: str):
+    return _call_service(lambda: evaluation_service.get_evaluation_report(report_id))

@@ -1,5 +1,6 @@
 import {
   Activity,
+  ClipboardCheck,
   Clock3,
   Database,
   Flame,
@@ -39,6 +40,13 @@ export const NAV_ITEMS: NavItem[] = [
     shortDesc: "Crew planner & replay",
     eyebrow: "WILDFIRE ENGINE / STRATEGY SIMULATOR",
     icon: ShieldAlert,
+  },
+  {
+    id: "evaluation",
+    label: "Benchmark Evaluation",
+    shortDesc: "Contract & CAL01 scoring",
+    eyebrow: "STAGE 7 / OFFLINE EVALUATION FRAMEWORK",
+    icon: ClipboardCheck,
   },
   {
     id: "sensors",

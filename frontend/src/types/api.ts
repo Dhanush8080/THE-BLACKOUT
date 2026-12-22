@@ -2,6 +2,7 @@ export type SectionId =
   | "overview"
   | "forecast"
   | "containment"
+  | "evaluation"
   | "sensors"
   | "quality"
   | "scenarios"
@@ -612,4 +613,178 @@ export interface EngineValidationResponse {
     fuel_max: number;
   };
   limitations: string[];
+}
+
+/* ---------- Stage 7: Offline Benchmark Evaluation Framework ---------- */
+
+export type EvalTarget =
+  | "burning_now"
+  | "affected_now"
+  | "new_affected_3"
+  | "new_affected_6";
+
+export interface EvaluationStatusResponse {
+  status: "ready_for_input" | "inputs_detected" | string;
+  no_model_included: boolean;
+  predictions_dir: string;
+  reports_dir: string;
+  input_file_count: number;
+  report_count: number;
+  calibration_scenario: string;
+  blind_scenarios: string[];
+  valid_scenarios: string[];
+  valid_cutoffs: number[];
+  valid_pairs: Array<{ scenario_id: string; cutoff_step: number }>;
+  grid_cell_count: number;
+  required_columns: string[];
+  target_horizons: Record<string, number>;
+  probability_range: [number, number];
+}
+
+export interface EvaluationInputFile {
+  filename: string;
+  size_bytes: number;
+  modified_at: string;
+  sha256: string;
+}
+
+export interface EvaluationInputsResponse {
+  predictions_dir: string;
+  file_count: number;
+  files: EvaluationInputFile[];
+}
+
+export interface EvaluationCheckItem {
+  name: string;
+  passed: boolean;
+  count: number;
+  details: string;
+  examples: string[];
+}
+
+export interface EvaluationGroupCoverage {
+  scenario_id: string;
+  split: string;
+  cutoff_step: number;
+  target: string;
+  horizon_steps: number;
+  expected_records: number;
+  valid_records: number;
+  missing_records: number;
+  coverage_pct: number;
+}
+
+export interface EvaluationValidationResponse {
+  filename: string;
+  sha256: string;
+  filters: {
+    scenario_id: string | null;
+    cutoff_step: number | null;
+    target: string | null;
+  };
+  validation_status: "passed" | "passed_with_missing" | "failed" | "empty_group" | string;
+  valid_for_evaluation: boolean;
+  row_count: number;
+  scoped_row_count?: number;
+  valid_rows: number;
+  invalid_records: number;
+  duplicate_keys: number;
+  missing_records: number;
+  expected_records: number;
+  missing_columns: string[];
+  checks: EvaluationCheckItem[];
+  group_coverage: EvaluationGroupCoverage[];
+  errors: string[];
+}
+
+export interface ConfusionMatrixCounts {
+  tn: number;
+  fp: number;
+  fn: number;
+  tp: number;
+}
+
+export interface EvaluationMetrics {
+  threshold: number;
+  brier_score: number;
+  log_loss: number;
+  precision: number | null;
+  recall: number | null;
+  f1_score: number | null;
+  accuracy: number;
+  predicted_positive_rate: number;
+  confusion_matrix: ConfusionMatrixCounts;
+}
+
+export interface EvaluationClassBalance {
+  total: number;
+  positives: number;
+  negatives: number;
+  positive_rate: number | null;
+}
+
+export interface EvaluationGroupSummary {
+  scenario_id: string;
+  cutoff_step: number;
+  target: string;
+  horizon_steps: number;
+  evaluation_mode: string;
+  expected_records: number;
+  valid_matched_records: number;
+  missing_records: number;
+  unmatched_records: number;
+  metrics: EvaluationMetrics | null;
+  class_balance: EvaluationClassBalance | null;
+  imbalance_note: string | null;
+}
+
+export interface EvaluationReportDetail {
+  report_id: string;
+  created_at: string;
+  input_filename: string;
+  input_sha256: string;
+  scenario: string;
+  checkpoint: number | null;
+  target: string;
+  horizon_steps: number | null;
+  threshold: number;
+  evaluation_mode:
+    | "calibration_evaluation"
+    | "structural_validation_only"
+    | "mixed_calibration_and_blind"
+    | "empty_group"
+    | string;
+  validation_status: string;
+  total_expected_records: number;
+  valid_matched_records: number;
+  valid_structural_records: number;
+  missing_records: number;
+  invalid_records: number;
+  duplicate_keys: number;
+  unmatched_records: number;
+  metrics: EvaluationMetrics | null;
+  class_balance: EvaluationClassBalance | null;
+  imbalance_note: string | null;
+  validation_checks: EvaluationCheckItem[];
+  group_coverage: EvaluationGroupCoverage[];
+  group_summaries: EvaluationGroupSummary[];
+  no_model_included: boolean;
+}
+
+export interface EvaluationReportSummary {
+  report_id: string;
+  created_at: string;
+  input_filename: string;
+  scenario: string;
+  checkpoint: number | null;
+  target: string;
+  horizon_steps: number | null;
+  evaluation_mode: string;
+  validation_status: string;
+  total_expected_records: number;
+  valid_matched_records: number;
+  missing_records: number;
+  invalid_records: number;
+  brier_score: number | null;
+  f1_score: number | null;
 }

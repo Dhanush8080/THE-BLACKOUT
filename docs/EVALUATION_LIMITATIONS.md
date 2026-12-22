@@ -1,0 +1,10 @@
+# Evaluation Framework Limitations (Stage 7)
+
+1. **No prediction model is included in Stage 7:** The evaluation framework strictly validates and scores externally supplied CSV files matching [PREDICTION_INPUT_SCHEMA.md](PREDICTION_INPUT_SCHEMA.md). It does not train models, generate forecasts, or produce operational firefighting recommendations.
+2. **No pre-supplied evaluation inputs:** `data/predictions/` ships empty; Stage 7 intentionally generates zero sample predictions and zero fabricated evaluation reports.
+3. **Format mismatch with `engine/outputs/blind_predictions.csv`:** The previously integrated engine emits a wide-format file (`p_burning_now`, `p_affected_now`, `p_new_affected_30min`, `p_new_affected_60min`) for `BLIND01`/`BLIND02` only. It does not match the Stage 7 long-format schema and is left unconverted.
+4. **CAL01 calibration-only scoring:** Truth-based metrics (**Brier**, **Log loss**, **Precision**, **Recall**, **F1**, **Accuracy**, **Confusion matrix**) are restricted strictly to `CAL01`. `BLIND01` and `BLIND02` perform structural validation only; hidden truth is never exposed or reconstructed.
+5. **Class imbalance & single-class groups:** Wildfire target columns are heavily imbalanced (`burning_now`, `new_affected_3`, and `new_affected_6` are mostly `0`). Threshold metrics (`precision`, `recall`, `f1_score`) become `null` when their denominator is zero; the service emits explicit `imbalance_note` messages rather than disguising undefined values as `0.0`.
+6. **Probability clipping in Log Loss:** `predicted_value` inputs of exact `0.0` or `1.0` are clipped to `[1e-15, 1 - 1e-15]` solely during log-loss computation to prevent `log(0)` overflow; original supplied values are never altered.
+7. **Missing records are never imputed:** Partial files receive `validation_status = "passed_with_missing"`; metrics reflect only matched `CAL01` rows and never claim completeness when rows are missing.
+8. **Synthetic benchmark scope:** All scores apply strictly to the supplied synthetic benchmark and must not be extrapolated to real-world wildfire behavior.

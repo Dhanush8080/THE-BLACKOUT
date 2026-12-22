@@ -14,6 +14,7 @@ import {
 import type { DashboardData, EndpointError, SectionId } from "./types/api";
 import { CheckpointsView } from "./views/CheckpointsView";
 import { ContainmentView } from "./views/ContainmentView";
+import { EvaluationView } from "./views/EvaluationView";
 import { FireForecastView } from "./views/FireForecastView";
 import { InventoryView } from "./views/InventoryView";
 import { OverviewView } from "./views/OverviewView";
@@ -26,6 +27,7 @@ const VALID_SECTIONS = new Set<SectionId>([
   "overview",
   "forecast",
   "containment",
+  "evaluation",
   "sensors",
   "quality",
   "scenarios",
@@ -281,6 +283,7 @@ function App() {
             )}
             {activeSection === "forecast" && <FireForecastView />}
             {activeSection === "containment" && <ContainmentView />}
+            {activeSection === "evaluation" && <EvaluationView />}
             {activeSection === "sensors" && (
               <SensorsView
                 key={`sensors-${focusNonce}`}
