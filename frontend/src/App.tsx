@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, WifiOff } from "lucide-react";
 import { loadDashboardData } from "./api/client";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Sidebar } from "./components/Sidebar";
 import { NAV_ITEMS } from "./navigation";
 import {
@@ -40,6 +41,20 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [errors, setErrors] = useState<EndpointError[]>([]);
+  const [isOffline, setIsOffline] = useState<boolean>(
+    () => typeof navigator !== "undefined" && !navigator.onLine,
+  );
+
+  useEffect(() => {
+    const onOnline = () => setIsOffline(false);
+    const onOffline = () => setIsOffline(true);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+    };
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -159,6 +174,17 @@ function App() {
           </button>
         </header>
 
+        {isOffline && (
+          <div className="warning-banner" role="status">
+            <WifiOff size={16} aria-hidden="true" />
+            <div className="warning-banner-body">
+              <strong>Browser reports offline mode.</strong> Localhost API calls to{" "}
+              <span className="mono">127.0.0.1:8000</span> continue to work when the
+              local FastAPI server is running.
+            </div>
+          </div>
+        )}
+
         <PartialWarningBanner
           warnings={data.warnings}
           onRetry={() => void handleRefresh()}
@@ -172,14 +198,16 @@ function App() {
         )}
 
         <div className="view-frame" key={activeSection}>
-          {activeSection === "overview" && (
-            <OverviewView data={data} onNavigate={handleSelectSection} />
-          )}
-          {activeSection === "sensors" && <SensorsView data={data} />}
-          {activeSection === "quality" && <QualityView />}
-          {activeSection === "scenarios" && <ScenariosView data={data} />}
-          {activeSection === "checkpoints" && <CheckpointsView data={data} />}
-          {activeSection === "inventory" && <InventoryView data={data} />}
+          <ErrorBoundary>
+            {activeSection === "overview" && (
+              <OverviewView data={data} onNavigate={handleSelectSection} />
+            )}
+            {activeSection === "sensors" && <SensorsView data={data} />}
+            {activeSection === "quality" && <QualityView />}
+            {activeSection === "scenarios" && <ScenariosView data={data} />}
+            {activeSection === "checkpoints" && <CheckpointsView data={data} />}
+            {activeSection === "inventory" && <InventoryView data={data} />}
+          </ErrorBoundary>
         </div>
 
         <footer className="app-footer">

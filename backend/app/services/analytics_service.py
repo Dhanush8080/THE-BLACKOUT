@@ -17,7 +17,10 @@ def _read_csv_cached(path_str: str) -> pd.DataFrame:
     path = Path(path_str)
     if not path.exists():
         raise FileNotFoundError(f"Dataset file not found: {path.name}")
-    return pd.read_csv(path)
+    try:
+        return pd.read_csv(path)
+    except (pd.errors.EmptyDataError, pd.errors.ParserError) as error:
+        raise ValueError(f"Invalid CSV file '{path.name}': {error}") from error
 
 
 def _read_csv(path: Path) -> pd.DataFrame:

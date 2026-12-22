@@ -11,8 +11,13 @@ def _load_json(path: Path) -> Any:
     if not path.exists():
         return None
 
-    with open(path, "r", encoding="utf-8") as file:
-        return json.load(file)
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except json.JSONDecodeError as error:
+        raise ValueError(
+            f"Invalid JSON in report file '{path.name}': {error.msg} (line {error.lineno})."
+        ) from error
 
 
 def _load_csv_records(filename: str) -> list[dict[str, Any]]:
@@ -21,7 +26,11 @@ def _load_csv_records(filename: str) -> list[dict[str, Any]]:
     if not path.exists():
         raise FileNotFoundError(f"Required dataset file not found: {filename}")
 
-    df = pd.read_csv(path)
+    try:
+        df = pd.read_csv(path)
+    except (pd.errors.EmptyDataError, pd.errors.ParserError) as error:
+        raise ValueError(f"Invalid CSV file '{filename}': {error}") from error
+
     return df.fillna("").to_dict(orient="records")
 
 

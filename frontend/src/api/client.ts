@@ -16,31 +16,75 @@ export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL?.trim() || "http://127.0.0.1:8000"
 ).replace(/\/+$/, "");
 
+const REQUEST_TIMEOUT_MS = 15000;
+
 async function fetchEndpoint<T>(
   endpoint: string,
-  signal?: AbortSignal,
+  externalSignal?: AbortSignal,
 ): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    signal,
-    headers: { Accept: "application/json" },
-  });
+  const controller = new AbortController();
+  let timedOut = false;
 
-  if (!response.ok) {
-    let detail = `HTTP ${response.status} ${response.statusText}`;
-    try {
-      const payload = (await response.json()) as { detail?: string };
-      if (payload?.detail) {
-        detail = `${response.status}: ${payload.detail}`;
-      }
-    } catch {
-      // Ignore non-JSON error body
+  const onExternalAbort = () => controller.abort();
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      throw new DOMException("Aborted", "AbortError");
     }
-    const err = new Error(detail) as Error & { status?: number };
-    err.status = response.status;
-    throw err;
+    externalSignal.addEventListener("abort", onExternalAbort, { once: true });
   }
 
-  return (await response.json()) as T;
+  const timer = window.setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, REQUEST_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      signal: controller.signal,
+      headers: { Accept: "application/json" },
+    });
+
+    if (!response.ok) {
+      let detail = `HTTP ${response.status} ${response.statusText}`;
+      try {
+        const payload = (await response.json()) as { detail?: string };
+        if (payload?.detail) {
+          detail = `HTTP ${response.status}: ${payload.detail}`;
+        }
+      } catch {
+        // Non-JSON error body
+      }
+      const err = new Error(detail) as Error & { status?: number };
+      err.status = response.status;
+      throw err;
+    }
+
+    try {
+      return (await response.json()) as T;
+    } catch {
+      throw new Error(`Invalid JSON returned by ${endpoint}.`);
+    }
+  } catch (err) {
+    if (timedOut) {
+      throw new Error(
+        `Request timed out after ${REQUEST_TIMEOUT_MS / 1000}s connecting to ${API_BASE_URL}.`,
+      );
+    }
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw err;
+    }
+    if (err instanceof TypeError) {
+      throw new Error(
+        `Cannot reach backend at ${API_BASE_URL}. Check that FastAPI (uvicorn) is running.`,
+      );
+    }
+    throw err;
+  } finally {
+    window.clearTimeout(timer);
+    if (externalSignal) {
+      externalSignal.removeEventListener("abort", onExternalAbort);
+    }
+  }
 }
 
 function toEndpointError(endpoint: string, reason: unknown): EndpointError {
