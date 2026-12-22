@@ -22,6 +22,8 @@ An offline-compatible local inspection, data-quality auditing, and sensor-analyt
 ## Key Capabilities
 
 - **100% offline-compatible:** Zero external CDN or Google Fonts requests at runtime; uses local editorial serif/sans/monospace stacks.
+- **Guided Demo Mode:** Built-in 6-step presentation walkthrough (`Demo mode` toggle / `Start guided demo` button) with `←`/`→`/`Esc` keyboard navigation and plain-language explanations of every chart and metric.
+- **Interactive Scenario Exploration:** Selectable `CAL01`, `BLIND01`, and `BLIND02` cards with calibration vs. blind distinction, Plotly comparison chart, and per-checkpoint cleaning/integrity rows.
 - **Read-only backend API:** Serves 11 routes (including `/`, `/health`, 6 dataset/report endpoints, and 3 filtered analytics endpoints) backed by cached, read-only CSV/JSON access.
 - **Raw vs. cleaned transparency:** Explicitly separates `RAW STREAM` statistics (including duplicates, nulls, `-999` sentinels, and out-of-range readings) from `CLEANED` deduplicated reference tables and checkpoint slices.
 - **Strict cutoff enforcement:** Checkpoint-filtered endpoints read cleaned checkpoint CSVs and guarantee `available_step <= cutoff_step`.
@@ -62,6 +64,9 @@ npm run build
 
 ## Documentation
 
+- [Demo Guide (5-Minute Walkthrough)](docs/DEMO_GUIDE.md)
+- [Technical Summary](docs/TECHNICAL_SUMMARY.md)
 - [Project Architecture](docs/PROJECT_ARCHITECTURE.md)
 - [Setup Guide (Windows PowerShell)](docs/SETUP_GUIDE.md)
 - [Test Report](docs/TEST_REPORT.md)
+- [Known Limitations](docs/KNOWN_LIMITATIONS.md)

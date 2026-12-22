@@ -1,49 +1,153 @@
-import { CheckCircle2, Info, Layers3 } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowRight, CheckCircle2, Info, Layers3 } from "lucide-react";
 import { MetricBar, SegmentedBar } from "../components/DataBars";
+import { PlotlyChart } from "../components/PlotlyChart";
 import { EmptyState } from "../components/StateViews";
-import type { DashboardData } from "../types/api";
+import type { DashboardData, SectionId } from "../types/api";
+import { EDITORIAL_COLORS } from "../utils/chartTheme";
 import { formatNumber, humanizeKey, sumRecordValues } from "../utils/format";
 
 interface ScenariosViewProps {
   data: DashboardData;
+  onNavigate?: (section: SectionId) => void;
 }
 
-export function ScenariosView({ data }: ScenariosViewProps) {
+export function ScenariosView({ data, onNavigate }: ScenariosViewProps) {
   const { scenarios, quality, checkpoints } = data;
   const scenarioEntries = Object.entries(scenarios);
+  const [selectedId, setSelectedId] = useState<string>(
+    () => scenarioEntries[0]?.[0] ?? "CAL01",
+  );
 
   const engine = quality?.checkpoint_engine ?? quality?.checkpoint_validation ?? null;
+  const cleaning = quality?.checkpoint_cleaning ?? null;
+  const integrity = quality?.checkpoint_integrity ?? null;
   const calibration = quality?.calibration_inspection ?? null;
   const refCleaning = quality?.reference_cleaning ?? null;
   const refValidation = quality?.reference_validation ?? null;
   const refAudit = quality?.reference_audit ?? null;
   const resources = quality?.scenario_metadata?.resources?.records ?? [];
 
+  const activeScenarioId =
+    scenarios[selectedId] !== undefined
+      ? selectedId
+      : (scenarioEntries[0]?.[0] ?? "");
+  const activeScenarioInfo = scenarios[activeScenarioId];
+
+  // Lookup cleaning row stats by normalized filename
+  const cleanByFilename = useMemo(() => {
+    const map = new Map<
+      string,
+      { rows_before: number; rows_after: number; exact_duplicates_removed: number }
+    >();
+    for (const item of cleaning?.files ?? []) {
+      const base = item.file.split(/[/\\]/).pop() ?? item.file;
+      map.set(base, item);
+    }
+    return map;
+  }, [cleaning]);
+
+  // Lookup integrity checks by normalized filename
+  const integrityByFilename = useMemo(() => {
+    const map = new Map<
+      string,
+      { passed: boolean; duplicate_packet_ids: number; records: number }
+    >();
+    for (const item of integrity?.results ?? []) {
+      const base = item.file.split(/[/\\]/).pop() ?? item.file;
+      map.set(base, item);
+    }
+    return map;
+  }, [integrity]);
+
   // Latest processed checkpoint summary per scenario from checkpoint_engine_report
-  const latestByScenario = new Map<
-    string,
-    NonNullable<typeof engine>["checkpoints"][number]
-  >();
-  if (engine?.checkpoints) {
-    for (const cp of engine.checkpoints) {
-      const existing = latestByScenario.get(cp.scenario_id);
-      if (!existing || cp.cutoff_step > existing.cutoff_step) {
-        latestByScenario.set(cp.scenario_id, cp);
+  const latestByScenario = useMemo(() => {
+    const map = new Map<
+      string,
+      NonNullable<typeof engine>["checkpoints"][number]
+    >();
+    if (engine?.checkpoints) {
+      for (const cp of engine.checkpoints) {
+        const existing = map.get(cp.scenario_id);
+        if (!existing || cp.cutoff_step > existing.cutoff_step) {
+          map.set(cp.scenario_id, cp);
+        }
       }
     }
-  }
+    return map;
+  }, [engine]);
+
+  // Plotly grouped comparison of cleaned usable thermal packets across all 3 scenarios
+  const scenarioComparisonChart = useMemo(() => {
+    if (!engine?.checkpoints || scenarioEntries.length === 0) return [];
+    return scenarioEntries.map(([id, info]) => {
+      const rows = engine.checkpoints
+        .filter((cp) => cp.scenario_id === id)
+        .sort((a, b) => a.cutoff_step - b.cutoff_step);
+      const isSelected = id === activeScenarioId;
+      const baseColor =
+        info.split === "calibration"
+          ? EDITORIAL_COLORS.amber
+          : id === "BLIND01"
+            ? EDITORIAL_COLORS.forestMid
+            : EDITORIAL_COLORS.terracotta;
+      return {
+        type: "bar" as const,
+        name: `${id} (${info.split})`,
+        x: rows.map((r) => `Step ${r.cutoff_step}`),
+        y: rows.map((r) => {
+          const fname = `${id}_step_${String(r.cutoff_step).padStart(3, "0")}_thermal.csv`;
+          return cleanByFilename.get(fname)?.rows_after ?? r.thermal.usable_packets;
+        }),
+        marker: {
+          color: baseColor,
+          opacity: isSelected ? 1 : 0.45,
+        },
+      };
+    });
+  }, [engine, scenarioEntries, activeScenarioId, cleanByFilename]);
+
+  // Detailed checkpoint rows for selected scenario
+  const selectedCheckpointRows = useMemo(() => {
+    if (!engine?.checkpoints || !activeScenarioId) return [];
+    return engine.checkpoints
+      .filter((cp) => cp.scenario_id === activeScenarioId)
+      .sort((a, b) => a.cutoff_step - b.cutoff_step)
+      .map((cp) => {
+        const tName = `${cp.scenario_id}_step_${String(cp.cutoff_step).padStart(3, "0")}_thermal.csv`;
+        const wName = `${cp.scenario_id}_step_${String(cp.cutoff_step).padStart(3, "0")}_weather.csv`;
+        const tClean = cleanByFilename.get(tName);
+        const wClean = cleanByFilename.get(wName);
+        const tInt = integrityByFilename.get(tName);
+        const wInt = integrityByFilename.get(wName);
+        return {
+          cp,
+          thermalCleaned: tClean?.rows_after ?? null,
+          thermalDupsRemoved: tClean?.exact_duplicates_removed ?? null,
+          weatherCleaned: wClean?.rows_after ?? null,
+          weatherDupsRemoved: wClean?.exact_duplicates_removed ?? null,
+          integrityPassed:
+            tInt && wInt ? tInt.passed && wInt.passed : null,
+          futurePackets:
+            cp.thermal.future_event_packets_available +
+            cp.weather.future_event_packets_available,
+        };
+      });
+  }, [engine, activeScenarioId, cleanByFilename, integrityByFilename]);
 
   return (
     <div className="view-stack">
       <section className="section-lead">
         <p>
-          Calibration and blind benchmark scenario configurations, ground-truth label
-          distributions (for <span className="mono">CAL01</span> inspection only),
-          reference dataset cleaning audits, and static unit metadata.
+          Select any scenario below to inspect its split role, checkpoint availability,
+          deduplication stats, and integrity status.{" "}
+          <span className="scope-badge raw">CALIBRATION</span> exposes ground-truth label
+          distributions; <span className="scope-badge cleaned">BLIND</span> withholds
+          ground truth for unbiased benchmark evaluation.
         </p>
       </section>
 
-      <section className="scenario-card-grid" aria-label="Scenario configurations">
+      <section className="scenario-card-grid" aria-label="Selectable scenario cards">
         {scenarioEntries.length === 0 ? (
           <div className="panel">
             <EmptyState
@@ -54,13 +158,22 @@ export function ScenariosView({ data }: ScenariosViewProps) {
         ) : (
           scenarioEntries.map(([id, info]) => {
             const isCal = info.split === "calibration";
+            const isSelected = id === activeScenarioId;
             const latest = latestByScenario.get(id);
             const configuredCount = checkpoints.filter(
               (c) => c.scenario_id === id,
             ).length;
 
             return (
-              <article className="panel scenario-detail-card" key={id}>
+              <button
+                type="button"
+                className={`panel scenario-detail-card scenario-select-btn ${
+                  isSelected ? "selected" : ""
+                }`}
+                aria-pressed={isSelected}
+                key={id}
+                onClick={() => setSelectedId(id)}
+              >
                 <div className="panel-head compact">
                   <div className="sensor-title-group">
                     <div className={`monogram ${isCal ? "amber" : "forest"}`}>
@@ -69,7 +182,7 @@ export function ScenariosView({ data }: ScenariosViewProps) {
                     <div>
                       <h3 className="mono">{id}</h3>
                       <span className="sensor-type-label">
-                        {isCal ? "Calibration split" : "Blind evaluation split"}
+                        {isCal ? "Calibration split (truth available)" : "Blind split (truth withheld)"}
                       </span>
                     </div>
                   </div>
@@ -100,26 +213,20 @@ export function ScenariosView({ data }: ScenariosViewProps) {
                 {latest ? (
                   <div className="scenario-telemetry-box">
                     <div className="subsection-head">
-                      <span>Telemetry totals</span>
+                      <span>Telemetry summary</span>
                       <span className="mono subtle-meta">
                         through step {latest.cutoff_step}
                       </span>
                     </div>
                     <div className="kv-list">
                       <div>
-                        <span>Thermal packets (total)</span>
+                        <span>Thermal packets (raw total)</span>
                         <strong className="mono">
                           {formatNumber(latest.thermal.total_scenario_packets)}
                         </strong>
                       </div>
                       <div>
-                        <span>Usable thermal at step {latest.cutoff_step}</span>
-                        <strong className="mono">
-                          {formatNumber(latest.thermal.usable_packets)}
-                        </strong>
-                      </div>
-                      <div>
-                        <span>Weather packets (total)</span>
+                        <span>Weather packets (raw total)</span>
                         <strong className="mono">
                           {formatNumber(latest.weather.total_scenario_packets)}
                         </strong>
@@ -137,11 +244,150 @@ export function ScenariosView({ data }: ScenariosViewProps) {
                     Checkpoint engine metrics unavailable for this scenario.
                   </p>
                 )}
-              </article>
+              </button>
             );
           })
         )}
       </section>
+
+      {activeScenarioInfo && (
+        <section className="panel" aria-label={`Explorer for ${activeScenarioId}`}>
+          <div className="panel-head">
+            <div>
+              <span className="eyebrow">
+                SCENARIO EXPLORER ·{" "}
+                {activeScenarioInfo.split === "calibration"
+                  ? "CALIBRATION SPLIT"
+                  : "BLIND EVALUATION SPLIT"}
+              </span>
+              <h3>
+                <span className="mono">{activeScenarioId}</span> checkpoint availability
+                &amp; quality
+              </h3>
+            </div>
+
+            {onNavigate && (
+              <div className="explorer-actions">
+                <button
+                  type="button"
+                  className="btn-ghost-sm"
+                  onClick={() => onNavigate("sensors")}
+                >
+                  Open Sensor Intelligence <ArrowRight size={13} />
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost-sm"
+                  onClick={() => onNavigate("checkpoints")}
+                >
+                  Open Checkpoint Timeline <ArrowRight size={13} />
+                </button>
+              </div>
+            )}
+          </div>
+
+          <p className="panel-note">
+            {activeScenarioInfo.split === "calibration" ? (
+              <>
+                <strong>Calibration scenario:</strong> Paired with{" "}
+                <span className="mono">calibration_truth.csv</span> (20,480 rows across 5
+                cutoffs) for verifying data alignment and label distributions below.
+              </>
+            ) : (
+              <>
+                <strong>Blind evaluation scenario:</strong> Ground-truth labels are
+                intentionally withheld. Only sensor observations arriving at or before each
+                cutoff (<span className="mono">available_step &lt;= cutoff_step</span>) are
+                included in processed snapshots.
+              </>
+            )}
+          </p>
+
+          {scenarioComparisonChart.length > 0 && (
+            <div className="subpanel spaced-bottom">
+              <div className="subsection-head">
+                <span>
+                  Cleaned usable thermal packets across checkpoints (selected scenario
+                  highlighted)
+                </span>
+                <span className="scope-badge cleaned">PLOTLY</span>
+              </div>
+              <PlotlyChart
+                ariaLabel="Grouped bar chart comparing cleaned usable thermal packets across checkpoints for CAL01, BLIND01, and BLIND02"
+                data={scenarioComparisonChart}
+                height={250}
+                layout={{
+                  barmode: "group",
+                  yaxis: { title: { text: "Cleaned packets" } },
+                  margin: { t: 38, r: 16, b: 42, l: 58 },
+                }}
+              />
+            </div>
+          )}
+
+          {selectedCheckpointRows.length === 0 ? (
+            <EmptyState
+              compact
+              title="No checkpoint records available"
+              description="Connect to /api/quality to view per-checkpoint availability and integrity rows."
+            />
+          ) : (
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cutoff Step</th>
+                    <th>Time</th>
+                    <th>Thermal Pre-clean</th>
+                    <th>Thermal Cleaned</th>
+                    <th>Thermal Dups Removed</th>
+                    <th>Thermal Delayed Excl.</th>
+                    <th>Weather Cleaned</th>
+                    <th>Future Leakage</th>
+                    <th>Integrity</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {selectedCheckpointRows.map((row) => (
+                    <tr key={row.cp.cutoff_step}>
+                      <td className="mono strong-cell">Step {row.cp.cutoff_step}</td>
+                      <td className="mono">{row.cp.cutoff_minute} min</td>
+                      <td className="mono">
+                        {formatNumber(row.cp.thermal.usable_packets)}
+                      </td>
+                      <td className="mono tone-forest">
+                        {formatNumber(row.thermalCleaned)}
+                      </td>
+                      <td className="mono tone-amber">
+                        {formatNumber(row.thermalDupsRemoved)}
+                      </td>
+                      <td className="mono tone-terracotta">
+                        {formatNumber(row.cp.thermal.delayed_packets_excluded)}
+                      </td>
+                      <td className="mono">{formatNumber(row.weatherCleaned)}</td>
+                      <td className="mono tone-forest">{row.futurePackets}</td>
+                      <td>
+                        {row.integrityPassed === null ? (
+                          "—"
+                        ) : (
+                          <span
+                            className={`tag ${
+                              row.integrityPassed ? "forest" : "terracotta"
+                            }`}
+                          >
+                            <CheckCircle2 size={11} />{" "}
+                            {row.integrityPassed ? "PASS" : "FAIL"}
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      )}
 
       <section className="panel" aria-label="Calibration truth label distributions">
         <div className="panel-head">

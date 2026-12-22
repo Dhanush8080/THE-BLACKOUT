@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import { RefreshCw, WifiOff } from "lucide-react";
+import { Presentation, RefreshCw, WifiOff } from "lucide-react";
 import { loadDashboardData } from "./api/client";
+import { DemoBar } from "./components/DemoBar";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Sidebar } from "./components/Sidebar";
+import { DEMO_STEPS } from "./demo/demoSteps";
 import { NAV_ITEMS } from "./navigation";
 import {
   ErrorScreen,
@@ -41,6 +43,8 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [errors, setErrors] = useState<EndpointError[]>([]);
+  const [demoActive, setDemoActive] = useState(false);
+  const [demoStepIndex, setDemoStepIndex] = useState(0);
   const [isOffline, setIsOffline] = useState<boolean>(
     () => typeof navigator !== "undefined" && !navigator.onLine,
   );
@@ -98,13 +102,48 @@ function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  const handleSelectSection = useCallback((section: SectionId) => {
-    setActiveSection(section);
-    const targetHash = `#${section}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = section;
+  const handleSelectSection = useCallback(
+    (section: SectionId) => {
+      setActiveSection(section);
+      const targetHash = `#${section}`;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = section;
+      }
+      if (demoActive) {
+        const matchIdx = DEMO_STEPS.findIndex((s) => s.section === section);
+        if (matchIdx >= 0) {
+          setDemoStepIndex(matchIdx);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    [demoActive],
+  );
+
+  const handleStartDemo = useCallback(() => {
+    setDemoActive(true);
+    setDemoStepIndex(0);
+    const firstSection = DEMO_STEPS[0].section;
+    setActiveSection(firstSection);
+    if (window.location.hash !== `#${firstSection}`) {
+      window.location.hash = firstSection;
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  const handleDemoStepChange = useCallback((nextIndex: number) => {
+    const bounded = Math.max(0, Math.min(DEMO_STEPS.length - 1, nextIndex));
+    setDemoStepIndex(bounded);
+    const targetSection = DEMO_STEPS[bounded].section;
+    setActiveSection(targetSection);
+    if (window.location.hash !== `#${targetSection}`) {
+      window.location.hash = targetSection;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  const handleExitDemo = useCallback(() => {
+    setDemoActive(false);
   }, []);
 
   const handleRefresh = useCallback(async () => {
@@ -163,16 +202,39 @@ function App() {
             <h1>{currentNav.label}</h1>
           </div>
 
-          <button
-            type="button"
-            className="refresh-btn"
-            onClick={() => void handleRefresh()}
-            disabled={refreshing}
-          >
-            <RefreshCw size={15} className={refreshing ? "spin" : ""} aria-hidden="true" />
-            <span>{refreshing ? "Refreshing…" : "Refresh data"}</span>
-          </button>
+          <div className="topbar-actions">
+            <button
+              type="button"
+              className={`demo-toggle-btn ${demoActive ? "active" : ""}`}
+              onClick={() => (demoActive ? handleExitDemo() : handleStartDemo())}
+            >
+              <Presentation size={15} aria-hidden="true" />
+              <span>{demoActive ? "Demo active" : "Demo mode"}</span>
+            </button>
+
+            <button
+              type="button"
+              className="refresh-btn"
+              onClick={() => void handleRefresh()}
+              disabled={refreshing}
+            >
+              <RefreshCw
+                size={15}
+                className={refreshing ? "spin" : ""}
+                aria-hidden="true"
+              />
+              <span>{refreshing ? "Refreshing…" : "Refresh data"}</span>
+            </button>
+          </div>
         </header>
+
+        {demoActive && (
+          <DemoBar
+            stepIndex={demoStepIndex}
+            onStepChange={handleDemoStepChange}
+            onExit={handleExitDemo}
+          />
+        )}
 
         {isOffline && (
           <div className="warning-banner" role="status">
@@ -200,11 +262,18 @@ function App() {
         <div className="view-frame" key={activeSection}>
           <ErrorBoundary>
             {activeSection === "overview" && (
-              <OverviewView data={data} onNavigate={handleSelectSection} />
+              <OverviewView
+                data={data}
+                onNavigate={handleSelectSection}
+                onStartDemo={handleStartDemo}
+                demoActive={demoActive}
+              />
             )}
             {activeSection === "sensors" && <SensorsView data={data} />}
             {activeSection === "quality" && <QualityView />}
-            {activeSection === "scenarios" && <ScenariosView data={data} />}
+            {activeSection === "scenarios" && (
+              <ScenariosView data={data} onNavigate={handleSelectSection} />
+            )}
             {activeSection === "checkpoints" && <CheckpointsView data={data} />}
             {activeSection === "inventory" && <InventoryView data={data} />}
           </ErrorBoundary>

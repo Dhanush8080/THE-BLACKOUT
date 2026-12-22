@@ -6,6 +6,7 @@ import {
   Database,
   Grid3x3,
   Layers3,
+  Presentation,
   Radio,
   ShieldCheck,
 } from "lucide-react";
@@ -16,9 +17,16 @@ import { formatNumber, formatTime, sumRecordValues } from "../utils/format";
 interface OverviewViewProps {
   data: DashboardData;
   onNavigate: (section: SectionId) => void;
+  onStartDemo: () => void;
+  demoActive: boolean;
 }
 
-export function OverviewView({ data, onNavigate }: OverviewViewProps) {
+export function OverviewView({
+  data,
+  onNavigate,
+  onStartDemo,
+  demoActive,
+}: OverviewViewProps) {
   const { status, scenarios, sensors, checkpoints, files, quality, fetchedAt } = data;
   const scenarioEntries = Object.entries(scenarios);
   const fileEntries = Object.entries(files);
@@ -77,12 +85,64 @@ export function OverviewView({ data, onNavigate }: OverviewViewProps) {
             {isReady ? <CheckCircle2 size={15} /> : <AlertTriangle size={15} />}
             <span>{isReady ? "DATASET READY" : "DATASET INCOMPLETE"}</span>
           </div>
+          {!demoActive && (
+            <button type="button" className="btn-primary" onClick={onStartDemo}>
+              <Presentation size={15} aria-hidden="true" />
+              Start guided demo
+            </button>
+          )}
           <div className="hero-submeta">
             <span>Last synced {formatTime(fetchedAt)}</span>
             <span className="mono">
               {status.files_found} / {status.files_expected} manifest files
             </span>
           </div>
+        </div>
+      </section>
+
+      <section className="panel" aria-label="Project brief">
+        <div className="panel-head compact">
+          <div>
+            <span className="eyebrow">PROJECT BRIEF</span>
+            <h3>Hackathon submission summary</h3>
+          </div>
+          <span className="scope-badge cleaned">OFFLINE-READY</span>
+        </div>
+
+        <div className="brief-grid">
+          <article className="brief-card">
+            <span className="brief-label">Problem</span>
+            <p>
+              Synthetic multi-source sensor streams arrive late, duplicate packets, mix
+              units, and contain <span className="mono">-999</span> sentinels—making
+              benchmark verification unreliable without strict cutoff and quality auditing.
+            </p>
+          </article>
+          <article className="brief-card">
+            <span className="brief-label">Approach</span>
+            <p>
+              Preserve <span className="mono">data/raw/</span> unchanged, separate raw vs.
+              cleaned statistics explicitly, enforce{" "}
+              <span className="mono">available_step &lt;= cutoff_step</span> on checkpoint
+              views, and back every number with automated CSV cross-checks.
+            </p>
+          </article>
+          <article className="brief-card">
+            <span className="brief-label">Architecture</span>
+            <p>
+              Read-only FastAPI backend (11 routes, cached Pandas analytics) paired with a
+              React + TypeScript + Vite + offline-bundled Plotly console and 22
+              zero-dependency <span className="mono">unittest</span> checks.
+            </p>
+          </article>
+          <article className="brief-card">
+            <span className="brief-label">Scope &amp; Limitations</span>
+            <p>
+              Designed strictly for synthetic benchmark inspection and reporting. Performs
+              no real-world wildfire spread prediction, live dispatch, or operational
+              containment recommendations.
+            </p>
+          </article>
         </div>
       </section>
 
