@@ -40,6 +40,56 @@ export const DEMO_STEPS: DemoStep[] = [
     ],
   },
   {
+    section: "forecast",
+    title: "Fire Forecast",
+    summary:
+      "Inspect 64×64 probabilistic fire-state maps reconstructed by the particle filter and calibrated fusion layer—built exclusively from packets with available_step <= cutoff.",
+    tryAction:
+      "On CAL01, toggle Truth outline ON and switch between Burning now, Affected now, New in 30 min, and New in 60 min.",
+    explanations: [
+      {
+        label: "64×64 Probability Heatmap & Wind Arrow",
+        detail:
+          "Displays terrain shaded by elevation with calibrated probability overlaid (row 0 south, row 63 north). Hover any cell to inspect ID, fuel density, and elevation.",
+      },
+      {
+        label: "Online Sensor Trust Weights",
+        detail:
+          "Tracks per-source agreement against the particle ensemble (1.0 = typical). Sources that disagree more often are down-weighted automatically.",
+      },
+      {
+        label: "CAL01 Validation Metrics",
+        detail:
+          "Leave-one-checkpoint-out Brier and AUC scores compare ensemble, fused, and baseline methods. Scores are optimistic because spread parameters were fitted on CAL01.",
+      },
+    ],
+  },
+  {
+    section: "containment",
+    title: "Containment Planner",
+    summary:
+      "Compare No action, Nearest front, and Optimised ring-firebreak strategies under identical starting conditions, random draws, unit speeds, capacities, and cooldowns.",
+    tryAction:
+      "Press Play (or drag the time slider) with 6 units on Optimised and watch the crews build teal firebreaks while the Plotly cursor tracks mean affected area.",
+    explanations: [
+      {
+        label: "Animated 64×64 Replay Canvas",
+        detail:
+          "Amber/terracotta shows affected probability across 100 futures; pale yellow shows active burning; teal cells are treated firebreaks; circles mark U1–U6 crews.",
+      },
+      {
+        label: "Strategy KPI Comparison",
+        detail:
+          "Reports mean burned hectares at 12 h, p90 bad case, cells treated, travel km, and futures contained. No containment time is reported when under 50% are out.",
+      },
+      {
+        label: "Mean Affected Area Curve",
+        detail:
+          "Tracks simulated footprint growth from 3 h to 12 h across all three strategies using our own simulator to rank options only.",
+      },
+    ],
+  },
+  {
     section: "sensors",
     title: "Sensor Intelligence",
     summary:

@@ -4,24 +4,24 @@
 Multi-source benchmark telemetry under partial observability exhibits delayed arrivals (`available_step > event_step`), exact duplicate rows and packet IDs, mixed measurement units (`fraction` vs. `pct`, `m/s` vs. `km/h`), missing values, `-999` sentinel placeholders, and out-of-range readings. Without strict provenance separation and causal cutoff enforcement, inspecting or benchmarking downstream systems becomes error-prone and non-reproducible.
 
 ## 2. Solution & Scope
-**THE BLACKOUT — Synthetic Benchmark Console** is an offline-first, read-only inspection, quality-auditing, and demonstration workspace built exclusively on supplied synthetic benchmark CSVs and JSON validation reports.
+**THE BLACKOUT — Offline Wildfire Intelligence & Benchmark Console** integrates the data-inspection/quality console with the **Fireline wildfire engine** (stochastic cellular-automaton spread model, particle filter, calibrated fusion layer, and ring-firebreak containment planner) running completely offline.
 
-- **In scope:** Dataset readiness, sensor source comparison, raw vs. cleaned quality auditing, calibration/blind scenario exploration, causal packet availability analysis (`available_step <= cutoff_step`), schema inventory, guided Demo Mode, and automated verification.
-- **Out of scope:** Real-world wildfire spread prediction, live sensor ingestion, and operational dispatch or containment recommendations.
+- **In scope:** Dataset readiness, sensor source analytics, raw vs. cleaned quality auditing, calibration/blind scenario exploration, causal packet availability (`available_step <= cutoff_step`), `64×64` probabilistic forecasts & online sensor trust, animated containment strategy comparison (`No action`, `Nearest front`, `Optimised`), 8-step guided Demo Mode, and automated verification.
+- **Explicit caveats:** Only one labelled scenario (`CAL01`) exists and spread settings were fitted on it, so scores are optimistic. Containment results come from our own simulator to compare strategies only, fires are usually not fully contained (`<10%` by 12 h), and crew action is an explicit assumption (travel, treat up to `capacity_cells`, then cool down).
 
 ## 3. Data Flow Architecture
 
 ```mermaid
 flowchart TD
-  RAW["Raw CSVs (data/raw/, SHA-256 locked)"] --> PIPE["Offline Pipeline Scripts (backend/*.py)"]
-  PIPE --> PROC["Cleaned CSVs (data/processed/)"]
-  PIPE --> REP["JSON Reports (reports/*.json)"]
-  RAW --> SVC["FastAPI Services (dataset_service & analytics_service)"]
-  PROC --> SVC
-  REP --> SVC
-  SVC --> API["11 Read-Only GET Routes (127.0.0.1:8000)"]
-  API --> UI["React + TypeScript + Plotly Console (127.0.0.1:5173)"]
-  UI --> DEMO["6 Sections + Guided Demo Mode"]
+  RAW["Raw CSVs (data/raw/, SHA-256 locked)"] --> ENG["Wildfire Engine (engine/)"]
+  ENG --> OUT["Precomputed Outputs (maps.pkl, runs.pkl, CSV/JSON)"]
+  RAW --> SVC["FastAPI Services (dataset, analytics, engine)"]
+  PROC["Cleaned CSVs (data/processed/)"] --> SVC
+  REP["JSON Reports (reports/*.json)"] --> SVC
+  OUT --> SVC
+  SVC --> API["15 Read-Only GET Routes (127.0.0.1:8000)"]
+  API --> UI["React + TypeScript + Plotly + 64×64 Canvas UI"]
+  UI --> DEMO["8 Sections + Guided Demo Mode"]
 ```
 
 For the full directory layout and endpoint contract, see [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md).

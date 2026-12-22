@@ -132,17 +132,17 @@ export function OverviewView({
           <article className="brief-card">
             <span className="brief-label">Architecture</span>
             <p>
-              Read-only FastAPI backend (11 routes, cached Pandas analytics) paired with a
-              React + TypeScript + Vite + offline-bundled Plotly console and 22
-              zero-dependency <span className="mono">unittest</span> checks.
+              Read-only FastAPI backend (15 routes covering datasets, analytics, and
+              precomputed wildfire engine outputs) paired with React, TypeScript, Vite,
+              offline Plotly charts, and 64×64 Canvas replay views.
             </p>
           </article>
           <article className="brief-card">
             <span className="brief-label">Scope &amp; Limitations</span>
             <p>
-              Designed strictly for synthetic benchmark inspection and reporting. Performs
-              no real-world wildfire spread prediction, live dispatch, or operational
-              containment recommendations.
+              Only <span className="mono">CAL01</span> is labelled, so validation scores
+              are optimistic. Containment compares strategies inside our own simulator
+              under assumed crew actions—never real-world operational savings.
             </p>
           </article>
         </div>

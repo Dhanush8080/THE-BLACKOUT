@@ -124,7 +124,25 @@ Re-ran after adding always-visible chart captions, Scenario Explorer deep-link c
 
 ---
 
-## 6. Known Non-Blocking Notes
+## 6. Wildfire Engine Integration Verification
+
+After integrating `engine/` (`C:\Users\Lenovo\Desktop\Fireline\fireline_project\fireline` → `engine/`), adding 4 read-only engine endpoints, building **Fire Forecast** (`#forecast`) and **Containment** (`#containment`), and expanding Guided Demo Mode to **8 steps**:
+
+- **Backend, engine & cutoff invariance (`unittest discover -s tests -v`):** **`30 / 30` passed, `0` failed** in **`13.793s`**:
+  - All `22` prior API, reliability, manifest, checkpoint, and raw SHA-256 checksum tests still pass.
+  - All `7` new `test_engine_endpoints.py` tests pass (exact match against `maps.pkl`, `runs.pkl`, `model_card.json`, `validation_summary.csv`, `intervention_comparison.csv`; `CAL01`-only truth gating; HTTP `400` param validation; missing-output `404` error naming producer script; sanitized terrain masking all `70` `-999` `fuel_density` values so zero negative fuel values survive).
+  - `test_cutoff_invariance.py` passed — heavily mutating thermal and weather packets with `available_step > 18` leaves filter state, wind, trust logs, and forecast arrays **bit-for-bit identical**.
+- **Frontend `oxlint`:** **`0` warnings, `0` errors** (`25` files, `116` rules).
+- **Frontend `tsc -b && vite build`:** **PASS** (`2,258` modules, `2.43s`; `dist/assets/index-Djq5hL8L.js` `490.05 kB` gzip).
+- **Live browser verification (`http://127.0.0.1:5173`):**
+  - `#forecast`: `64×64` terrain/heatmap/wind Canvas, `CAL01` truth outline toggle (hidden on `BLIND01`/`BLIND02`), sensor trust table & Plotly chart, `CAL01` validation metrics with optimism caveat — **PASS**.
+  - `#containment`: Animated `64×64` Canvas with clamped `U1–U6` corner markers, teal treated firebreaks, Play/Pause & slider, aligned 3-strategy KPI comparison (`Not contained` when `containment_min` is `null`), synced Plotly area curve — **PASS**.
+  - Guided Demo Mode stepped cleanly across `STEP 1 / 8` → `STEP 2 / 8` → `STEP 3 / 8` and exited cleanly — **PASS**.
+  - Zero console errors, zero external CDN requests, and zero page-level horizontal overflow — **PASS**.
+
+---
+
+## 7. Known Non-Blocking Notes
 
 - In **dev mode** (`npm run dev`), React StrictMode double-mounts components, causing an initial aborted fetch batch (`net::ERR_ABORTED`) before the active `HTTP 200` fetches complete. This does not occur in production builds (`npm run preview`).
 - Python's `unittest` logs two benign `ResourceWarning` lines from `urllib.error.HTTPError` cleanup on intentional `400` / `404` negative tests.

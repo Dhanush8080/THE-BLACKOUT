@@ -84,6 +84,14 @@ npm run preview -- --host 127.0.0.1 --port 4173
 ```
 CORS in `backend/app/main.py` already allows both `5173` (dev) and `4173` (preview) on `localhost` and `127.0.0.1`.
 
+### Re-Running the Wildfire Engine (Optional)
+Precomputed outputs are already present inside `engine\outputs\`. To regenerate them from scratch (takes several minutes):
+```powershell
+cd C:\Users\Lenovo\Desktop\THE-BLACKOUT\engine
+..\backend\venv\Scripts\python.exe run_pipeline.py
+..\backend\venv\Scripts\python.exe run_containment.py
+```
+
 ---
 
 ## 4. Data Safety Guidelines

@@ -1,0 +1,57 @@
+1/4 calibrating spread scale and burn duration on CAL01 ...
+    scale=0.3 burn_steps=7 brier=0.1204
+    scale=0.3 burn_steps=9 brier=0.1197
+    scale=0.3 burn_steps=11 brier=0.1174
+    scale=0.45 burn_steps=7 brier=0.0693
+    scale=0.45 burn_steps=9 brier=0.0800
+    scale=0.45 burn_steps=11 brier=0.0788
+    scale=0.6 burn_steps=7 brier=0.0560
+    scale=0.6 burn_steps=9 brier=0.0560
+    scale=0.6 burn_steps=11 brier=0.0544
+    scale=0.8 burn_steps=7 brier=0.0480
+    scale=0.8 burn_steps=9 brier=0.0473
+    scale=0.8 burn_steps=11 brier=0.0511
+    scale=1.0 burn_steps=7 brier=0.0524
+    scale=1.0 burn_steps=9 brier=0.0510
+    scale=1.0 burn_steps=11 brier=0.0530
+    scale=1.3 burn_steps=7 brier=0.0540
+    scale=1.3 burn_steps=9 brier=0.0555
+    scale=1.3 burn_steps=11 brier=0.0585
+2/4 running filter on CAL01 checkpoints ...
+3/4 leave-one-checkpoint-out validation ...
+                                      brier     auc
+target         method                              
+affected_now   base_rate_baseline    0.2573  0.5000
+               blend                 0.0339  0.9890
+               fused                 0.0331  0.9892
+               physics_ensemble      0.0407  0.9852
+burning_now    base_rate_baseline    0.0660  0.5000
+               blend                 0.0461  0.9386
+               fused                 0.0469  0.9367
+               physics_ensemble      0.0492  0.9318
+               raw_thermal_baseline  0.0739  0.5195
+new_affected_3 base_rate_baseline    0.0420  0.5000
+               blend                 0.0354  0.9191
+               fused                 0.0366  0.9166
+               physics_ensemble      0.0359  0.9166
+new_affected_6 base_rate_baseline    0.0762  0.5000
+               blend                 0.0537  0.9298
+               fused                 0.0547  0.9279
+               physics_ensemble      0.0565  0.9222
+selected per target: {'burning_now': 'blend', 'affected_now': 'fused', 'new_affected_3': 'blend', 'new_affected_6': 'blend'}
+4/4 blind forecasts ...
+    CAL01 t=18: expected affected cells 183
+    CAL01 t=30: expected affected cells 614
+    CAL01 t=42: expected affected cells 1214
+    CAL01 t=54: expected affected cells 2099
+    CAL01 t=66: expected affected cells 2967
+    BLIND01 t=18: expected affected cells 171
+    BLIND01 t=30: expected affected cells 584
+    BLIND01 t=42: expected affected cells 890
+    BLIND01 t=54: expected affected cells 1861
+    BLIND01 t=66: expected affected cells 2915
+    BLIND02 t=18: expected affected cells 182
+    BLIND02 t=30: expected affected cells 602
+    BLIND02 t=42: expected affected cells 1067
+    BLIND02 t=54: expected affected cells 2103
+    BLIND02 t=66: expected affected cells 3098

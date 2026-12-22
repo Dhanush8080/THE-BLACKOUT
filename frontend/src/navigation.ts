@@ -2,8 +2,10 @@ import {
   Activity,
   Clock3,
   Database,
+  Flame,
   Layers3,
   Radio,
+  ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
 import type { SectionId } from "./types/api";
@@ -20,9 +22,23 @@ export const NAV_ITEMS: NavItem[] = [
   {
     id: "overview",
     label: "Mission Overview",
-    shortDesc: "Readiness & summary",
+    shortDesc: "Readiness & brief",
     eyebrow: "SYNTHETIC BENCHMARK / CONTROL ROOM",
     icon: Activity,
+  },
+  {
+    id: "forecast",
+    label: "Fire Forecast",
+    shortDesc: "64×64 maps & trust",
+    eyebrow: "WILDFIRE ENGINE / PARTICLE FILTER",
+    icon: Flame,
+  },
+  {
+    id: "containment",
+    label: "Containment",
+    shortDesc: "Crew planner & replay",
+    eyebrow: "WILDFIRE ENGINE / STRATEGY SIMULATOR",
+    icon: ShieldAlert,
   },
   {
     id: "sensors",

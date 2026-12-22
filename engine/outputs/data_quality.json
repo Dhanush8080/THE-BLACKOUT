@@ -1,0 +1,60 @@
+{
+ "terrain": {
+  "rows": 4186,
+  "duplicates": 90,
+  "feet_converted": 180,
+  "fuel_imputed": 70,
+  "moisture_imputed": 130
+ },
+ "thermal_CAL01": {
+  "rows": 20193,
+  "duplicates": 461,
+  "missing": 1336,
+  "out_of_range": 346,
+  "kept": 18050
+ },
+ "weather_CAL01": {
+  "rows": 1369,
+  "duplicates": 55,
+  "invalid": {
+   "ws": 66,
+   "wind_from_deg": 61,
+   "temp_c": 17,
+   "humidity_pct": 57
+  }
+ },
+ "thermal_BLIND01": {
+  "rows": 20119,
+  "duplicates": 411,
+  "missing": 1318,
+  "out_of_range": 342,
+  "kept": 18048
+ },
+ "weather_BLIND01": {
+  "rows": 1356,
+  "duplicates": 56,
+  "invalid": {
+   "ws": 53,
+   "wind_from_deg": 61,
+   "temp_c": 22,
+   "humidity_pct": 34
+  }
+ },
+ "thermal_BLIND02": {
+  "rows": 20221,
+  "duplicates": 482,
+  "missing": 1318,
+  "out_of_range": 352,
+  "kept": 18069
+ },
+ "weather_BLIND02": {
+  "rows": 1362,
+  "duplicates": 60,
+  "invalid": {
+   "ws": 55,
+   "wind_from_deg": 64,
+   "temp_c": 17,
+   "humidity_pct": 65
+  }
+ }
+}

@@ -1,34 +1,28 @@
-# THE BLACKOUT — Synthetic Benchmark Console
+# THE BLACKOUT — Offline Wildfire Intelligence & Benchmark Console
 
-An offline-compatible local inspection, data-quality auditing, and sensor-analytics platform for **THE BLACKOUT** synthetic benchmark dataset. Built with a Python **FastAPI** backend and a **React + TypeScript + Vite + Plotly** frontend styled in a light editorial palette (ivory, forest green, terracotta, and muted amber).
+An offline-compatible local platform combining **data inspection / quality auditing** with a **wildfire spread, particle-filter forecasting, and containment-planning engine** on the 64×64 synthetic benchmark. Built with Python **FastAPI**, **NumPy/Pandas/scikit-learn**, and a **React + TypeScript + Vite + Plotly + HTML5 Canvas** frontend styled in a light editorial palette (ivory, forest green, terracotta, and muted amber).
 
-> **Scope notice:** This application is strictly focused on **synthetic benchmark inspection and reporting**. It does **not** perform real-world wildfire spread predictions or generate operational containment/firefighting recommendations. All original raw CSV files under `data/raw/` are preserved read-only.
+> **Important limitations:**
+> - **Only one labelled scenario (`CAL01`)** is provided, and spread settings were fitted on it, so leave-one-checkpoint-out scores are optimistic. Blind accuracy is unknown.
+> - **Containment results come from our own simulator** and compare strategies only—they are not real-world savings.
+> - **The fire is usually not fully contained** (`<10%` of simulated futures out by 12 h); no containment time is reported when it did not happen.
+> - **Crew action is our assumption:** straight-line travel at unit speed, treat up to `capacity_cells` nearby cells on arrival, then cool down.
+> - All original raw CSV files in `data/raw/` are preserved untouched.
 
 ---
 
-## Dashboard Sections
+## Dashboard Sections (8 Total)
 
 | Section | Hash Route | Purpose |
 | --- | --- | --- |
-| **Mission Overview** | `#overview` | Readiness status, manifest/scenario/sensor/checkpoint KPIs, `64 × 64` grid specs, verification tiles, and quick navigation. |
-| **Sensor Intelligence** | `#sensors` | Filterable sensor analytics (`scenario_id`, `source_id`, `cutoff_step`), Plotly packet-volume/unique-cell/quality-hint charts, unit splits, and searchable 64-station directory. |
-| **Data Quality** | `#quality` | Raw vs. cleaned dataset comparison charts and table, missing-value and duplicate audits, `-999` sentinel and domain out-of-range checks, and expandable pass/fail validation suites (`63 / 63`). |
-| **Scenario Data** | `#scenarios` | `CAL01` (calibration) and `BLIND01` / `BLIND02` (blind) registries, `CAL01` binary truth label distributions, core reference cleaning/validation matrix, and static `resources.csv` input metadata. |
-| **Checkpoint Timeline** | `#checkpoints` | Horizontal cutoff schedule (`S18`–`S66`), expandable checkpoint rows, and **Packet Availability Analysis** (`event_step` vs. `available_step` Plotly charts, delay stats, pre-clean vs. cleaned comparisons enforcing `available_step <= cutoff_step`). |
-| **Dataset Inventory** | `#inventory` | Searchable, filterable, sortable manifest registry with expandable schema column pills, null highlights, and pre-cleaning raw audit matrix. |
-
----
-
-## Key Capabilities
-
-- **100% offline-compatible:** Zero external CDN or Google Fonts requests at runtime; uses local editorial serif/sans/monospace stacks.
-- **Guided Demo Mode:** Built-in 6-step presentation walkthrough (`Demo mode` toggle / `Start guided demo` button) with `←`/`→`/`Esc` keyboard navigation and plain-language explanations of every chart and metric.
-- **Interactive Scenario Exploration:** Selectable `CAL01`, `BLIND01`, and `BLIND02` cards with calibration vs. blind distinction, Plotly comparison chart, and per-checkpoint cleaning/integrity rows.
-- **Read-only backend API:** Serves 11 routes (including `/`, `/health`, 6 dataset/report endpoints, and 3 filtered analytics endpoints) backed by cached, read-only CSV/JSON access.
-- **Raw vs. cleaned transparency:** Explicitly separates `RAW STREAM` statistics (including duplicates, nulls, `-999` sentinels, and out-of-range readings) from `CLEANED` deduplicated reference tables and checkpoint slices.
-- **Strict cutoff enforcement:** Checkpoint-filtered endpoints read cleaned checkpoint CSVs and guarantee `available_step <= cutoff_step`.
-- **Reliability safeguards:** React Error Boundary, 15s request timeouts, offline/connection-refused detection, partial-degradation banners, and loading/empty/error states.
-- **Automated test suite:** 22 zero-dependency Python `unittest` tests covering endpoints, reliability/error paths, raw SHA-256 checksums, and checkpoint validity.
+| **Mission Overview** | `#overview` | Readiness status, manifest KPIs, Project Brief, grid specs, verification tiles, and Demo launcher. |
+| **Fire Forecast** | `#forecast` | Interactive `64×64` probability heatmaps (`burning`, `affected`, `new30`, `new60`), wind arrow, hover cell inspector, `CAL01`-only truth outline, online sensor trust table & Plotly chart, and `CAL01` validation metrics. |
+| **Containment** | `#containment` | Animated `64×64` strategy replay (`No action`, `Nearest front`, `Optimised`; `2`, `4`, `6` units) with Play/Pause, time slider, firebreaks, `U1`–`U6` crew markers, KPI comparison table, and synced area-over-time Plotly chart. |
+| **Sensor Intelligence** | `#sensors` | Filterable sensor analytics (`scenario_id`, `source_id`, `cutoff_step`), Plotly comparison charts, unit splits, and searchable 64-station directory. |
+| **Data Quality** | `#quality` | Raw vs. cleaned comparison charts and matrix, `-999` sentinel & domain out-of-range audits, and expandable pass/fail validation suites (`63 / 63`). |
+| **Scenario Data** | `#scenarios` | Selectable `CAL01` (calibration) and `BLIND01` / `BLIND02` (blind) explorer with deep-link buttons to `#sensors` and `#checkpoints`. |
+| **Checkpoint Timeline** | `#checkpoints` | Cutoff schedule (`S18`–`S66`) and Packet Availability Analysis enforcing `available_step <= cutoff_step`. |
+| **Dataset Inventory** | `#inventory` | Searchable manifest registry with expandable schema column pills, null highlights, and raw audit matrix. |
 
 ---
 
@@ -40,21 +34,26 @@ cd C:\Users\Lenovo\Desktop\THE-BLACKOUT\backend
 .\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-### 2. Start the Frontend Dashboard (New PowerShell Window)
+### 2. Start the Frontend Console (New PowerShell Window)
 ```powershell
 cd C:\Users\Lenovo\Desktop\THE-BLACKOUT\frontend
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open `http://127.0.0.1:5173` in your browser. Interactive API docs are available at `http://127.0.0.1:8000/docs`.
+Open **`http://127.0.0.1:5173`**. Interactive API docs: `http://127.0.0.1:8000/docs`.
 
-### 3. Run Verification Checks
+### 3. Re-Run Engine Outputs (Optional — precomputed outputs are included in `engine/outputs/`)
 ```powershell
-# Backend tests (22 unittest checks)
+cd C:\Users\Lenovo\Desktop\THE-BLACKOUT\engine
+..\backend\venv\Scripts\python.exe run_pipeline.py
+..\backend\venv\Scripts\python.exe run_containment.py
+```
+
+### 4. Run Automated Tests, Lint & Build
+```powershell
 cd C:\Users\Lenovo\Desktop\THE-BLACKOUT
 .\backend\venv\Scripts\python.exe -m unittest discover -s tests -v
 
-# Frontend lint, typecheck & production build
 cd C:\Users\Lenovo\Desktop\THE-BLACKOUT\frontend
 npm run lint
 npm run build
@@ -64,7 +63,7 @@ npm run build
 
 ## Documentation
 
-- [Demo Guide (5-Minute Walkthrough)](docs/DEMO_GUIDE.md)
+- [Demo Guide](docs/DEMO_GUIDE.md)
 - [Technical Summary](docs/TECHNICAL_SUMMARY.md)
 - [Project Architecture](docs/PROJECT_ARCHITECTURE.md)
 - [Setup Guide (Windows PowerShell)](docs/SETUP_GUIDE.md)

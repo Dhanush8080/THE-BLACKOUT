@@ -108,6 +108,10 @@ All endpoints are read-only `GET` routes. `ValueError` (invalid query params, co
 | `GET /api/analytics/sensors` | `analytics_service.get_sensor_analytics` | Filtered (`scenario_id`, `source_id`, `cutoff_step`) source stats, unique cells, `-999` counts, quality-hint bins, and delay stats. |
 | `GET /api/analytics/quality` | `analytics_service.get_quality_analytics` | Raw vs. cleaned comparison, `-999` and domain out-of-range checks, and validation suites. |
 | `GET /api/analytics/availability` | `analytics_service.get_availability_analytics` | Filtered (`dataset`, `scenario_id`, `source_id`, `cutoff_step`) `event_step` / `available_step` counts, delay histogram & stats, and checkpoint series. |
+| `GET /api/engine/forecast` | `engine_service.get_forecast` | Precomputed `64×64` probability grid (`burning`, `affected`, `new30`, `new60`), expected cells, wind vector, sanitized terrain, and `CAL01`-only truth outline. |
+| `GET /api/engine/trust` | `engine_service.get_sensor_trust` | Per-step online sensor trust trajectory and latest source weights at cutoff. |
+| `GET /api/engine/containment` | `engine_service.get_containment_run` | Animated per-step frames (`affected`, `burning`, `units_history`, `treat_step`), wind series, area curve, KPIs, and 3-strategy comparison. |
+| `GET /api/engine/validation` | `engine_service.get_engine_validation` | `model_card.json`, `validation_summary.csv`, `validation_by_checkpoint.csv`, `intervention_comparison.csv`, `data_quality.json`, and terrain safety counts. |
 
 > **Backward compatibility note:** In `/api/quality`, the legacy key `checkpoint_validation` continues to point to `checkpoint_engine_report.json`; explicit keys `checkpoint_engine`, `checkpoint_integrity` (`checkpoint_validation.json`), `checkpoint_cleaning`, `reference_audit`, and summarized `sensor_quality` are exposed alongside it.
 

@@ -498,7 +498,9 @@ export function QualityView() {
                                   {item.passed ? "PASS" : "FAIL"}
                                 </span>
                               </td>
-                              <td className="mono subtle-meta">{item.details}</td>
+                              <td className="mono">
+                                <span className="subtle-meta">{item.details}</span>
+                              </td>
                             </tr>
                           ))}
                         </tbody>

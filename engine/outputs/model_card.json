@@ -1,0 +1,14 @@
+{
+ "transition_model": {
+  "holdout_auc": 0.8292874522800687,
+  "holdout_brier": 0.11893365533560005
+ },
+ "spread_scale": 0.8,
+ "burn_steps": 9,
+ "selected": {
+  "burning_now": "blend",
+  "affected_now": "fused",
+  "new_affected_3": "blend",
+  "new_affected_6": "blend"
+ }
+}

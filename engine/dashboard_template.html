@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fireline command</title><style>
+:root{--bg:#10141a;--card:#1a2029;--ink:#e8ecf1;--mut:#93a0b0;--line:#2b3441;--hot:#ff6a3d;--ok:#35c6a4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif;padding:16px}
+h1{font-size:20px;margin:0 0 2px}h2{font-size:14px;margin:0 0 8px}.mut{color:var(--mut)}
+.tabs{display:flex;gap:6px;margin:12px 0}button,select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+button.on{border-color:var(--hot);color:var(--hot)}.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}canvas{max-width:100%;border-radius:6px;display:block}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:4px 10px;text-align:right}td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}
+input[type=range]{width:260px;accent-color:var(--hot)}.side{flex:1;min-width:280px}
+</style></head><body>
+<h1>FIRELINE · Blackout</h1><div class="mut">64×64 grid · 100 m cells · 10-min steps · runs fully offline · synthetic benchmark</div>
+<div class="tabs" id="tabs"></div>
+<div class="ctl"><label>Scenario <select id="scn"><option>CAL01</option><option>BLIND01</option><option>BLIND02</option></select></label><span id="ctl" class="ctl" style="margin:0"></span></div>
+<div class="row"><div class="card"><canvas id="map" width="640" height="640"></canvas><div class="mut" id="cap" style="margin-top:8px;max-width:640px"></div></div>
+<div class="card side" id="side"></div></div>
+<script>
+const D=/*DATA*/null, N=64, S=10, $=id=>document.getElementById(id);
+const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let tab='Containment', cut=30, layer=1, strat='optimised', units=6, step=0, timer=null, showTruth=false;
+const cv=$('map'),g=cv.getContext('2d');
+const COVER=[[46,82,58],[118,122,66],[104,94,62],[108,112,118]];
+const T={cover:dec(D.terrain.cover),elev:dec(D.terrain.elev),fuel:dec(D.terrain.fuel),moist:dec(D.terrain.moist)};
+function cell(i,col){const r=Math.floor(i/N),c=i%N;g.fillStyle=col;g.fillRect(c*S,(N-1-r)*S,S,S)}
+function base(){for(let i=0;i<N*N;i++){const k=.55+.7*T.elev[i]/255;cell(i,`rgb(${COVER[T.cover[i]].map(v=>v*k|0)})`)}}
+function heat(p){for(let i=0;i<p.length;i++){const v=p[i]/255;if(v>.03)cell(i,`rgba(255,${210-190*v|0},40,${.2+.75*v})`)}}
+function wind(s,t){const [u,v]=D.wind[s][Math.min(t,83)],a=Math.atan2(-v,u),x=590,y=50;g.fillStyle='rgba(10,14,20,.75)';g.fillRect(540,6,94,92);
+g.save();g.translate(x,y-4);g.rotate(a);g.strokeStyle=g.fillStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(-28,0);g.lineTo(18,0);g.stroke();g.beginPath();g.moveTo(30,0);g.lineTo(14,-8);g.lineTo(14,8);g.fill();g.restore();
+g.fillStyle='#fff';g.font='12px system-ui';g.textAlign='center';g.fillText(Math.hypot(u,v).toFixed(1)+' m/s wind',587,90)}
+function seg(label,opts,val,fn){const w=document.createElement('span');w.append(label+' ');for(const [v,n] of opts){const b=document.createElement('button');b.textContent=n;if(v==val)b.className='on';b.onclick=()=>{fn(v);render()};w.append(b)}$('ctl').append(w)}
+function table(head,rows){return '<div class="scroll"><table><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</table></div>'}
+function chart(series){const W=380,H=180,max=Math.max(...series.flatMap(s=>s.d));let o=`<svg viewBox="0 0 ${W} ${H+20}" width="100%">`;
+for(const s of series)o+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" points="${s.d.map((v,i)=>i/(s.d.length-1)*W+','+(H-v/max*(H-10))).join(' ')}"/>`;
+o+=`<line x1="${step/54*W}" x2="${step/54*W}" y1="0" y2="${H}" stroke="#fff" opacity=".35"/><text x="0" y="${H+16}" fill="#93a0b0" font-size="11">t = 3 h</text><text x="${W}" y="${H+16}" fill="#93a0b0" font-size="11" text-anchor="end">t = 12 h</text><text x="2" y="10" fill="#93a0b0" font-size="11">${max.toFixed(0)} ha</text></svg>`;
+return o+'<div>'+series.map(s=>`<span style="color:${s.c}">● ${s.n}</span>`).join(' &nbsp; ')+'</div>'}
+function render(){
+const s=$('scn').value;$('ctl').innerHTML='';$('tabs').innerHTML='';
+for(const n of ['Containment','Fire state & forecast','Data & validation']){const b=document.createElement('button');b.textContent=n;b.className=n==tab?'on':'';b.onclick=()=>{tab=n;stop();render()};$('tabs').append(b)}
+g.clearRect(0,0,640,640);base();
+if(tab=='Containment'){
+ seg('Strategy',[['no_action','No action'],['nearest_front','Nearest front'],['optimised','Optimised']],strat,v=>strat=v);
+ seg('Units',[[2,'2'],[4,'4'],[6,'6']],units,v=>units=v);
+ const runs=D.runs[s],R=runs[strat=='no_action'?'no_action|0':strat+'|'+units];
+ const play=document.createElement('button');play.textContent=timer?'❚❚ Pause':'▶ Play';play.onclick=()=>{if(timer)stop();else{if(step>=54)step=0;timer=setInterval(()=>{if(step>=54)stop();else step++;render()},180)}render()};
+ const sl=document.createElement('input');sl.type='range';sl.max=54;sl.value=step;sl.setAttribute('aria-label','time step');sl.oninput=()=>{step=+sl.value;render()};
+ const lab=document.createElement('span');lab.textContent=`t = ${(18+step)*10} min`;$('ctl').append(play,sl,lab);
+ heat(dec(R.aff[step]));const b=dec(R.burn[step]);for(let i=0;i<b.length;i++)if(b[i]>64)cell(i,`rgba(255,255,190,${b[i]/255})`);
+ const tr=dec(R.treat);for(let i=0;i<tr.length;i++)if(tr[i]<=18+step&&tr[i]!=255)cell(i,'#2fd6ff');
+ if(R.units.length)R.units[step].forEach((p,k)=>{const x=p[1]*S+5,y=(N-1-p[0])*S+5;g.beginPath();g.arc(x,y,9,0,7);g.fillStyle='#fff';g.fill();g.fillStyle='#000';g.font='bold 10px system-ui';g.textAlign='center';g.fillText('U'+(k+1),x,y+3.5)});
+ wind(s,18+step);
+ $('cap').textContent='Red/orange: probability a cell has been affected (across 100 simulated futures). Pale yellow: actively burning. Cyan: firebreak cells treated by crews.';
+ const names={'no_action':['No action','#93a0b0'],'nearest_front':['Nearest front','#e8b93d'],'optimised':['Optimised','#35c6a4']};
+ const keys=['no_action|0','nearest_front|'+units,'optimised|'+units];
+ $('side').innerHTML=`<h2>Same start, same random draws · ${units} units</h2>`+table(['','No action','Nearest','Optimised'],
+  [['Burned at 12 h (ha)','burned_ha',0],['Bad case, p90 (ha)','burned_p90',0],['Cells treated','cells_treated',0],['Unit travel (km)','travel_km',1],['Futures contained','contained_share',-1]].map(([n,k,d])=>[n,...keys.map(x=>{const v=runs[x].kpi[k];return d<0?Math.round(v*100)+'%':v.toFixed(d)})]))+
+  '<h2 style="margin-top:16px">Mean affected area</h2>'+chart(keys.map(x=>({d:runs[x].curve,n:names[x.split('|')[0]][0],c:names[x.split('|')[0]][1]})));
+}else if(tab=='Fire state & forecast'){
+ seg('Checkpoint',[18,30,42,54,66].map(c=>[c,c*10+' min']),cut,v=>cut=v);
+ seg('Map',[[0,'Burning now'],[1,'Affected now'],[2,'New in 30 min'],[3,'New in 60 min']],layer,v=>layer=v);
+ if(s=='CAL01')seg('Truth',[[false,'Off'],[true,'Outline']],showTruth,v=>showTruth=v);
+ const p=dec(D.maps[s][cut][layer]);heat(p);
+ if(showTruth&&s=='CAL01'){const t=dec(D.truth[cut]);for(let i=0;i<t.length;i++){if(layer==0?t[i]==2:t[i]>0){const r=Math.floor(i/N),c=i%N;g.strokeStyle='#fff';g.strokeRect(c*S+2,(N-1-r)*S+2,6,6)}}}
+ wind(s,cut);
+ $('cap').textContent='Built only from packets that had arrived by this checkpoint. Deeper red means higher probability.';
+ const sum=D.maps[s][cut].map(m=>dec(m).reduce((a,v)=>a+v/255,0));
+ $('side').innerHTML='<h2>Expected cells at this checkpoint</h2>'+table(['Quantity','Cells'],['Burning now','Affected now','New in 30 min','New in 60 min'].map((n,i)=>[n,sum[i].toFixed(0)]))+
+  '<h2 style="margin-top:16px">Sensor trust (1 = typical)</h2>'+table(['Source','Trust'],['DRONE_A','DRONE_B','SAT_A','GROUND_A'].map((n,i)=>[n,D.trust[s][cut][i]]));
+}else{
+ heat([]);$('cap').textContent='Terrain: darker is lower; green forest, olive grass, brown shrub, grey rock.';
+ const q=D.quality,sc=q['thermal_'+s],w=q['weather_'+s];
+ $('side').innerHTML='<h2>Cleaning audit · '+s+'</h2>'+table(['Check','Count'],[['Thermal packets',sc.rows],['Duplicates removed',sc.duplicates],['Missing values',sc.missing],['Out-of-range values',sc.out_of_range],['Weather packets',w.rows],['Weather duplicates',w.duplicates],['Invalid wind speed',w.invalid.ws],['Invalid wind direction',w.invalid.wind_from_deg],['Terrain duplicates',q.terrain.duplicates],['Feet converted to m',q.terrain.feet_converted],['Fuel values imputed',q.terrain.fuel_imputed]])+
+ '<h2 style="margin-top:16px">CAL01 validation, leave-one-checkpoint-out (Brier: lower is better)</h2>'+table(['Target','Method','Brier','AUC'],D.valid.map(r=>[r.target,r.method,r.brier.toFixed(4),r.auc.toFixed(3)]));
+}}
+function stop(){clearInterval(timer);timer=null}
+$('scn').onchange=()=>{stop();render()};render();
+</script></body></html>

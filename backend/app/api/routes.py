@@ -3,7 +3,7 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
 
-from app.services import analytics_service, dataset_service
+from app.services import analytics_service, dataset_service, engine_service
 
 router = APIRouter(prefix="/api", tags=["Dataset"])
 
@@ -84,3 +84,51 @@ def analytics_availability(
             cutoff_step=cutoff_step,
         )
     )
+
+
+@router.get("/engine/forecast")
+def engine_forecast(
+    scenario: str = Query(...),
+    cutoff: int = Query(...),
+    layer: str = Query(default="affected"),
+):
+    return _call_service(
+        lambda: engine_service.get_forecast(
+            scenario=scenario,
+            cutoff=cutoff,
+            layer=layer,
+        )
+    )
+
+
+@router.get("/engine/trust")
+def engine_trust(
+    scenario: str = Query(...),
+    cutoff: int = Query(...),
+):
+    return _call_service(
+        lambda: engine_service.get_sensor_trust(
+            scenario=scenario,
+            cutoff=cutoff,
+        )
+    )
+
+
+@router.get("/engine/containment")
+def engine_containment(
+    scenario: str = Query(...),
+    strategy: str = Query(default="optimised"),
+    units: int = Query(default=6),
+):
+    return _call_service(
+        lambda: engine_service.get_containment_run(
+            scenario=scenario,
+            strategy=strategy,
+            units=units,
+        )
+    )
+
+
+@router.get("/engine/validation")
+def engine_validation():
+    return _call_service(engine_service.get_engine_validation)

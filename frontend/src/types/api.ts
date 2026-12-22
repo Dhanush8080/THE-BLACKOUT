@@ -1,5 +1,7 @@
 export type SectionId =
   | "overview"
+  | "forecast"
+  | "containment"
   | "sensors"
   | "quality"
   | "scenarios"
@@ -466,4 +468,148 @@ export interface AvailabilityAnalyticsResponse {
   delay_stats: DelayStats;
   delay_histogram: StepCountPoint[];
   checkpoint_series: CheckpointAvailabilityPoint[];
+}
+
+/* ---------- Wildfire Engine Precomputed Outputs ---------- */
+
+export type EngineScenario = "CAL01" | "BLIND01" | "BLIND02";
+export type EngineLayer = "burning" | "affected" | "new30" | "new60";
+export type EngineStrategy = "no_action" | "nearest_front" | "optimised";
+
+export interface EngineTerrain {
+  rows: number;
+  invalid_fuel_density_masked: number;
+  missing_moisture_imputed: number;
+  elev_min_m: number;
+  elev_max_m: number;
+  fuel_min: number;
+  fuel_max: number;
+  moist_min: number;
+  moist_max: number;
+  elev_b64: string;
+  fuel_b64: string;
+  moist_b64: string;
+  cover_b64: string;
+  burnable_b64: string;
+}
+
+export interface EngineWind {
+  step?: number;
+  u_ms: number;
+  v_ms: number;
+  speed_ms: number;
+}
+
+export interface EngineForecastResponse {
+  scenario: EngineScenario;
+  cutoff_step: number;
+  cutoff_minute: number;
+  layer: EngineLayer;
+  layer_label: string;
+  grid_size: number;
+  cell_index_convention: string;
+  filter_rule: string;
+  min_prob: number;
+  max_prob: number;
+  grid_b64: string;
+  expected_cells: Record<EngineLayer, number>;
+  wind: EngineWind;
+  truth_available: boolean;
+  truth_b64: string | null;
+  terrain: EngineTerrain;
+}
+
+export interface EngineTrustPoint {
+  step: number;
+  DRONE_A: number;
+  DRONE_B: number;
+  SAT_A: number;
+  GROUND_A: number;
+}
+
+export interface EngineTrustResponse {
+  scenario: EngineScenario;
+  cutoff_step: number;
+  cutoff_minute: number;
+  sources: string[];
+  baseline_trust: number;
+  latest: EngineTrustPoint;
+  history: EngineTrustPoint[];
+}
+
+export interface EngineRunKpi {
+  burned_ha: number;
+  burned_p90: number;
+  contained_share: number;
+  containment_min: number | null;
+  cells_treated: number;
+  travel_km: number;
+}
+
+export interface EngineComparisonItem {
+  strategy: EngineStrategy;
+  units: number;
+  kpi: EngineRunKpi;
+  area_curve: number[];
+}
+
+export interface EngineContainmentResponse {
+  scenario: EngineScenario;
+  strategy: EngineStrategy;
+  units: number;
+  comparison_units: number;
+  grid_size: number;
+  start_step: number;
+  end_step: number;
+  step_minutes: number;
+  affected_b64: string[];
+  burning_b64: string[];
+  units_history: number[][][];
+  treat_step_b64: string;
+  winds: EngineWind[];
+  area_curve: number[];
+  kpi: EngineRunKpi;
+  comparison: EngineComparisonItem[];
+  terrain: EngineTerrain;
+}
+
+export interface EngineValidationRow {
+  target: string;
+  method: string;
+  brier: number;
+  auc: number | null;
+}
+
+export interface EngineInterventionRow {
+  scenario: string;
+  units: number;
+  strategy: string;
+  lead_T: number | null;
+  burned_ha: number;
+  burned_p90: number;
+  contained_share: number;
+  containment_min: number | null;
+  cells_treated: number;
+  travel_km: number;
+}
+
+export interface EngineValidationResponse {
+  model_card: {
+    transition_model: { holdout_auc: number; holdout_brier: number };
+    spread_scale: number;
+    burn_steps: number;
+    selected: Record<string, string>;
+  };
+  data_quality: Record<string, unknown>;
+  validation_summary: EngineValidationRow[];
+  validation_by_checkpoint: Array<Record<string, unknown>>;
+  intervention_comparison: EngineInterventionRow[];
+  terrain_safety: {
+    rows: number;
+    invalid_fuel_density_masked: number;
+    missing_moisture_imputed: number;
+    fuel_min: number;
+    fuel_max: number;
+  };
+  limitations: string[];
 }

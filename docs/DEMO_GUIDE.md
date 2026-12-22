@@ -1,6 +1,10 @@
 # Hackathon Demo Guide (5-Minute Walkthrough)
 
-Use the built-in **Demo Mode** button in the top-right corner (or **Start guided demo** on Mission Overview) to step judges through all six dashboard sections using `Prev` / `Next` buttons or keyboard arrows (`←` / `→` / `Esc`).
+Use the built-in **Demo mode** button in the top-right corner (or **Start guided demo** on Mission Overview) to step judges through all **eight** dashboard sections using `Prev` / `Next` buttons or keyboard arrows (`←` / `→` / `Esc`).
+
+## Engine Highlights During Demo
+- **Step 2 — Fire Forecast (`#forecast`):** Toggle **`Truth outline: On`** on `CAL01`, hover any cell on the `64×64` Canvas, switch layers (`Burning now`, `Affected now`, `New in 30 min`, `New in 60 min`), then switch to `BLIND01` to show truth is withheld. Highlight the `CAL01` optimism caveat.
+- **Step 3 — Containment Planner (`#containment`):** Press **`Play`** on `Optimised` (`6 units`) to animate crew markers (`U1`–`U6`) building teal firebreaks while the Plotly area cursor moves across `t = 3 h..12 h`. Point out `"Not contained"` (never inventing a containment time) and the simulator/crew-action assumptions.
 
 ---
 

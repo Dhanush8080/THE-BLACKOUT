@@ -4,6 +4,12 @@ import type {
   DashboardData,
   DatasetStatus,
   EndpointError,
+  EngineContainmentResponse,
+  EngineForecastResponse,
+  EngineLayer,
+  EngineStrategy,
+  EngineTrustResponse,
+  EngineValidationResponse,
   FileInventoryMap,
   QualityAnalyticsResponse,
   QualityReports,
@@ -214,4 +220,39 @@ export function fetchAvailabilityAnalytics(
     `/api/analytics/availability${qs}`,
     signal,
   );
+}
+
+export function fetchEngineForecast(
+  scenario: string,
+  cutoff: number,
+  layer: EngineLayer,
+  signal?: AbortSignal,
+): Promise<EngineForecastResponse> {
+  const qs = buildQuery({ scenario, cutoff, layer });
+  return fetchEndpoint<EngineForecastResponse>(`/api/engine/forecast${qs}`, signal);
+}
+
+export function fetchEngineTrust(
+  scenario: string,
+  cutoff: number,
+  signal?: AbortSignal,
+): Promise<EngineTrustResponse> {
+  const qs = buildQuery({ scenario, cutoff });
+  return fetchEndpoint<EngineTrustResponse>(`/api/engine/trust${qs}`, signal);
+}
+
+export function fetchEngineContainment(
+  scenario: string,
+  strategy: EngineStrategy,
+  units: number,
+  signal?: AbortSignal,
+): Promise<EngineContainmentResponse> {
+  const qs = buildQuery({ scenario, strategy, units });
+  return fetchEndpoint<EngineContainmentResponse>(`/api/engine/containment${qs}`, signal);
+}
+
+export function fetchEngineValidation(
+  signal?: AbortSignal,
+): Promise<EngineValidationResponse> {
+  return fetchEndpoint<EngineValidationResponse>("/api/engine/validation", signal);
 }

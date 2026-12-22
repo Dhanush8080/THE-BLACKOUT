@@ -13,6 +13,8 @@ import {
 } from "./components/StateViews";
 import type { DashboardData, EndpointError, SectionId } from "./types/api";
 import { CheckpointsView } from "./views/CheckpointsView";
+import { ContainmentView } from "./views/ContainmentView";
+import { FireForecastView } from "./views/FireForecastView";
 import { InventoryView } from "./views/InventoryView";
 import { OverviewView } from "./views/OverviewView";
 import { QualityView } from "./views/QualityView";
@@ -22,6 +24,8 @@ import "./App.css";
 
 const VALID_SECTIONS = new Set<SectionId>([
   "overview",
+  "forecast",
+  "containment",
   "sensors",
   "quality",
   "scenarios",
@@ -275,6 +279,8 @@ function App() {
                 demoActive={demoActive}
               />
             )}
+            {activeSection === "forecast" && <FireForecastView />}
+            {activeSection === "containment" && <ContainmentView />}
             {activeSection === "sensors" && (
               <SensorsView
                 key={`sensors-${focusNonce}`}
@@ -302,9 +308,9 @@ function App() {
         <footer className="app-footer">
           <span>THE BLACKOUT</span>
           <span className="footer-sep">·</span>
-          <span>Synthetic benchmark inspection &amp; reporting</span>
+          <span>Offline wildfire intelligence &amp; benchmark console</span>
           <span className="footer-sep">·</span>
-          <span>Read-only local API data (no operational predictions)</span>
+          <span>Synthetic simulator results only (not operational advice)</span>
         </footer>
       </main>
     </div>
